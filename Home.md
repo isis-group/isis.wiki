@@ -1,5 +1,5 @@
 Welcome to the isis wiki!
 
-```C++ 
+```c++ 
 class Test;
 ```
