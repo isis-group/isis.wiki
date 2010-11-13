@@ -25,7 +25,7 @@ To get you started, there are a number of documents:
 - Installation on various platforms
 - HowTo build the source code
     - [[Linux|LinuxFromScratch]]
-    - Windows
+    - [[Windows|WindowsFromScratch]]
     - Mac
 - Tutorials
 
