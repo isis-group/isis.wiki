@@ -1,4 +1,5 @@
 ISIS wiki
+==========
 
 Welcome to ISIS, the medical data integration toolkit. The ISIS project aims to provide a framework to access a large variety of image processing libraries written in different programming languages and environments. Its special purpose is to handle multidimensional image data from the field of neuroimaging or similar medical applications. This first implementation will provide an interface to the Insight Toolkit (ITK) and the Lipsia fMRI-Data Analysis Toolkit. 
 
@@ -28,6 +29,7 @@ To get you started, there are a number of documents:
     - [[Windows|Windows from scratch]]
     - Mac
 - Tutorials
+   - [[minimal isis application]]
 
 *** Developers
 
