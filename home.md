@@ -19,7 +19,7 @@ The features of ISIS includes:
 
 To get you started, there are a number of documents: 
 
-/Remember!: The Developer documentation should provide an in-depth discussion of the API and how to use it in complex situations The TUTORIALS section in contrast should contain small articles, describing how to get things working, quick and dirty. Optional, they can provide links to related in-depth articles from the developer docu./
+*Remember!: The Developer documentation should provide an in-depth discussion of the API and how to use it in complex situations The TUTORIALS section in contrast should contain small articles, describing how to get things working, quick and dirty. Optional, they can provide links to related in-depth articles from the developer docu.*
 
 ### Introduction
 
