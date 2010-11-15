@@ -28,8 +28,11 @@ To get you started, there are a number of documents:
     - [[Linux|Linux from scratch]]
     - [[Windows|Windows from scratch]]
     - Mac
-- Tutorials
-   - [[minimal isis application]]
+- Examples
+   - Tutorials
+     - [[minimal isis application]]
+   - Application examples
+     - [[extract diffusion directions and write the corresponding 4D data|extract dwi]]
 
 ### Developers
 
@@ -54,10 +57,3 @@ To get you started, there are a number of documents:
     - Examples
 
 - Python API
-
-- Application examples
-
-
-
-
-
