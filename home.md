@@ -55,6 +55,8 @@ To get you started, there are a number of documents:
 
 - Python API
 
+- Application examples
+
 
 
 
