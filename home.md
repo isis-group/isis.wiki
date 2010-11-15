@@ -31,7 +31,7 @@ To get you started, there are a number of documents:
 - Tutorials
    - [[minimal isis application]]
 
-*** Developers
+### Developers
 
 - Core
     - the type system
