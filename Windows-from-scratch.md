@@ -28,6 +28,7 @@ the first configuration run
 Like every programm which uses the isis-core library, the plugins have to be configured with cmake.
 And that needs the `ISIS_DIR`-Path to be set to the directory where `ISISConfig.cmake` is.
 So:
+
 1. run cmake on the source-dir `lib/ImageIO`
 2. set `ISIS_DIR` in needed
 3. disable every plugin except the NULL plugin (for now)
@@ -35,7 +36,7 @@ So:
 
 ## the gz-proxy
 
-1. biuld a static zlib
+1. build a static zlib
     1. get [[zlib125|http://prdownloads.sourceforge.net/libpng/zlib125.zip?download]] or newer and unzip that
     2. in `zlib-1.2.5\contrib\masmx86` run `bld_ml32.bat` (this will need `ml` to be in the `PATH`, so run it in the command shell of visual studio)
     3. open `zlib-1.2.5\contrib\vstudio\vc10\zlibvc.sln`
