@@ -27,9 +27,9 @@ You will have to manually copy the plugins into your build
 directory. And only the plugins of the same build config as the
 application will work. 
 
-[[http://www.dependencywalker.com/]] might be usefull.
-
-If you ever get C2589 or any other weird error in code like
+## Notes
+- [[http://www.dependencywalker.com/]] might be usefull.
+- If you ever get C2589 or any other weird error in code like
 `std::numeric_limits<int32_t>::max()` or anything with a `max` or
 `min` in it. Throw your chair at Steve Ballmer, tell his developers
 that macros are generally a bad thing (especially if those macros are
