@@ -23,6 +23,18 @@ the first configuration run
  - `Boost_DEBUG=TRUE`
  - `BUILD_SHARED_LIBS=FALSE` (dll-build does not work yet)
 
+# building the tests
+
+The tests use the boost test framework which wasn't configured when you built the core. So you have to do the boost config again. Which means in the cmake-config of the tests (in isis/tests) you have to set the following __before__
+the first configuration run
+
+ - `BOOST_INCLUDEDIR=C:/Boost/include/boost-1_35` (note the uppercase BOOST)
+ - `BOOST_LIBRARYDIR=C:/Boost/lib` (note the uppercase BOOST)
+ - `Boost_USE_STATIC_LIBS=TRUE`
+ - `Boost_DEBUG=TRUE`
+
+Then after a successfull configuration, generate, open the solution file ISIS_TESTSUITE in VStudio and try to compile some tests.
+
 # building the plugins
 
 Like every programm which uses the isis-core library, the plugins have to be configured with cmake.
@@ -56,3 +68,4 @@ So:
 that macros are generally a bad thing (especially if those macros are
 called "max") and then put a `#define NOMINMAX 1` __before__ any
 include in your source. 
+- if you get an symbol conflict error with `MSVCRT` make sure that all components are compiled using the same runtime library (should be multithreaded-dll)
