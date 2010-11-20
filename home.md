@@ -37,7 +37,7 @@ To get you started, there are a number of documents:
 ### Developers
 
 - Core
-    - the type system
+    - [[the dynamic type system|type system]]
     - property mapping
     - the chunk concept
     - image data
