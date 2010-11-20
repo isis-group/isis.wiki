@@ -103,3 +103,41 @@ int32_t array[5];
 // will be ok, because this TypePtr will not deallocate the handled memory
 data::TypePtr<int32_t> ptr( array, 5, data::TypePtr<int32_t>::NonDeleter());
 ```
+
+## references of type objects
+
+There is a reference type for `util::Type` and `data::TypePtr`
+objects, this can be used as a convenient type-free wrapper. 
+
+Actually these references are safe pointers for classes derived from
+`TypeBase` / `TypePtrBase`. Because of that they:
+
+ * have to be dereferenced before using them as
+   `TypeBase`/`TypePtrBase` 
+ * can be empty (means they don't contain any value and don't have a
+   type) 
+
+### creating references from existing values
+
+```c++
+util::TypeReference ref=util::Type<int32_t>("5");
+
+assert(not ref.empty()); // there is a referenced value
+assert(ref->is<int32_t>()); // its of the type int32_t
+```
+
+```c++
+util::TypeReference ref;
+util::Type<int32_t> a="5";
+
+assert(ref.empty()); // an reference without a referenced value is empty
+
+ref=a;
+
+assert(not ref.empty()); // now there is a referenced value
+assert(ref->is<int32_t>()); // its of the type int32_t
+```
+
+Note, that these references (in contrast to c++-references) really do
+store a copy of the values. So deleting `a` from the example above
+will not have any effect on `ref`.
