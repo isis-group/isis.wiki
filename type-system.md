@@ -28,12 +28,13 @@ boost::gregorian::date  |date     |see [[date in boost|http://www.boost.org/doc/
 ## Type and TypePtr
 
 As already mentioned the template classes `util::Type` and `data::TypePtr`
-are the foundation of the typesystem of isis.
+are the foundation of the type system of isis.
 They are derived from the non templated type-free classes `TypeBase` and
-`TypePtrBase`. Thus, through polymorphy, they can be used without
-specified type through pointers or references to these base classes. 
+`TypePtrBase`. Thus, through polymorphy, pointers or references to 
+`util::Type` / `data::TypePtr` can be used as pointers/references to these 
+base classes. Which makes them independent from their actual type. 
 
-The base-classes provide interface functions to, for example,
+`TypeBase` and `TypePtrBase` provide interface functions to, for example,
 determine the ID and the according (human readable) name of the stored
 datatype.
 
@@ -49,13 +50,13 @@ util::Type<int32_t> a(5); // or
 util::Type<int32_t> a=5;
 ```
 
-### Creation of an `Type<int32_t>` from other types.
+### Creation of a specific `Type` from other types.
 You can create `util::Type` objects from other types, if they can be
 converted into the type of these `util::Type`-object.
 
 ```c++
-util::Type<int32_t> a("5"); // or
-util::Type<int32_t> a="5";
+util::Type<float> a("5"); // or
+util::Type<float> a="5";
 ```
 
 Trying to create a `util::Type`-object from a value which cannot be
@@ -99,5 +100,6 @@ will be ran, but (because it's NonDeleter) it will not do anything.
 
 ```c++
 int32_t array[5];
-data::TypePtr<int32_t> ptr( array, 5, data::TypePtr<int32_t>::NonDeleter()); // will be ok, because this TypePtr will not deallocate the handled memory
+// will be ok, because this TypePtr will not deallocate the handled memory
+data::TypePtr<int32_t> ptr( array, 5, data::TypePtr<int32_t>::NonDeleter());
 ```
