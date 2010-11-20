@@ -1,23 +1,103 @@
 # The dynamic type system
 
-Isis features a runtime type system based on the classes util::Type and data::TypePtr. These templated classes form objects which can store any of the datatypes known to isis. They then know their own type specified by an internal ID.
+Isis features a runtime type system based on the classes Type and TypePtr. These templated classes form objects which can store any of the datatypes known to isis. They then know their own type specified by an internal ID.
 
 ## known datatypes
 
-type|name (returned by Type<>::typeName()) |notes
---------------|---------------------------------------------------|--------
-int8_t|s8bit
-uint8_t|u8bit
-int16_t|s16bit
-uint16_t|u16bit
-int32_t|s32bit
-uint32_t|u32bit
-float|float
-double|double
-util::rgb_color|color|struct{int8_t r,g,b;}
-std::string|string
-util::ivector4|ivector4|typedef of vector4<int_32>
-util::fvector4|fvector4|typedef of vector4<float>
-util::dvector4|dvector4|typedef of vector4<double>
-boost::posix_time::ptime|timestamp|see [http://www.boost.org/doc/libs/1_35_0/doc/html/date_time/posix_time.html#date_time.posix_time.ptime_class ptime in boost]
-boost::gregorian::date|date|see [http://www.boost.org/doc/libs/1_35_0/doc/html/date_time/gregorian.html#date_time.gregorian.date_class date in boost]
+type    |name (returned by Type::typeName())|notes
+------------------------|---------|--------
+int8_t                  |s8bit
+uint8_t                 |u8bit
+int16_t                 |s16bit
+uint16_t                |u16bit
+int32_t                 |s32bit
+uint32_t                |u32bit
+float                   |float
+double                  |double
+util::rgb_color         |color    |struct{int8_t r,g,b;}
+std::string             |string
+util::ivector4          |ivector4 |typedef of vector4\<int_32\>
+util::fvector4          |fvector4 |typedef of vector4\<float\>
+util::dvector4          |dvector4 |typedef of vector4\<double\>
+boost::posix_time::ptime|timestamp|see [[ptime in boost|http://www.boost.org/doc/libs/1_35_0/doc/html/date_time/posix_time.html#date_time.posix_time.ptime_class]]
+boost::gregorian::date  |date     |see [[date in boost|http://www.boost.org/doc/libs/1_35_0/doc/html/date_time/gregorian.html#date_time.gregorian.date_class]]
+
+ * for the common integer types refer to [[int8_t(3)|http://linux.die.net/man/3/int8_t]]
+ * for invalid floating point values use `-inf`, because `NaN` compares "not equal" to itself
+
+## Type and TypePtr
+
+As already mentioned the template classes `util::Type` and `data::TypePtr`
+are the foundation of the typesystem of isis.
+They are derived from the non templated type-free classes `TypeBase` and
+`TypePtrBase`. Thus, through polymorphy, they can be used without
+specified type through pointers or references to these base classes. 
+
+The base-classes provide interface functions to, for example,
+determine the ID and the according (human readable) name of the stored
+datatype.
+
+While the `util::Type` stores scalar objects `data::TypePtr` is designed
+as a smart pointer to arrays of the given type.
+
+## Creation of Type objects
+
+### Simple creation of an `util::Type` object
+
+```c++
+util::Type<int32_t> a(5); // or
+util::Type<int32_t> a=5;
+```
+
+### Creation of an `Type<int32_t>` from other types.
+You can create `util::Type` objects from other types, if they can be
+converted into the type of these `util::Type`-object.
+
+```c++
+util::Type<int32_t> a("5"); // or
+util::Type<int32_t> a="5";
+```
+
+Trying to create a `util::Type`-object from a value which cannot be
+converted into the type of these object will result in an
+`boost::bad_lexical_cast`-exception raised at runtime.
+For example creating a `util::Type`-object of type `int32_t` from 5.5
+will fail. 
+
+```c++
+util::Type<int32_t> a("5.5"); // will raise boost::bad_lexical_cast
+util::Type<int32_t> a=5.5; // will raise boost::bad_lexical_cast as well
+```
+
+Note, that no rounding is done in this initialisation. Thus trying to
+crate an ```int32_t``` from 5.5 as above results in the described
+exception. 
+
+### Simple creation of an `data::TypePtr` object
+
+Create a `data::TypePtr` from newly allocated memory.
+
+```c++
+int32_t *p=( int32_t * )calloc( 5, sizeof( int32_t ) );
+data::TypePtr<int32_t> ptr(p , 5);
+// or
+data::TypePtr<int32_t> ptr(( int32_t * )calloc( 5, sizeof( int32_t ) ) , 5);
+```
+
+Note, that `data::TypePtr` handles memory automatically. Which inclues
+automatic deallocation. So the following will lead to undefined
+behaviour.
+
+```c++
+int32_t array[5];
+data::TypePtr<int32_t> ptr( array, 5); // will get you into double-free-hell
+```
+
+If you want to prevent automatic deletion specify `NonDeleter` as the
+deleter for the created `data::TypePtr`. Technically the deallocator
+will be ran, but (because it's NonDeleter) it will not do anything.
+
+```c++
+int32_t array[5];
+data::TypePtr<int32_t> ptr( array, 5, data::TypePtr<int32_t>::NonDeleter()); // will be ok, because this TypePtr will not deallocate the handled memory
+```
