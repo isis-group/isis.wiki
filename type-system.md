@@ -117,7 +117,7 @@ Actually these references are safe pointers for classes derived from
  * can be empty (means they don't contain any value and don't have a
    type) 
 
-### creating references from existing values
+### creating `util::TypeReference` from existing values
 
 ```c++
 util::TypeReference ref=util::Type<int32_t>("5");
@@ -136,6 +136,8 @@ ref=a;
 
 assert(not ref.empty()); // now there is a referenced value
 assert(ref->is<int32_t>()); // its of the type int32_t
+assert(ref->as<uint8_t>() == (uint8_t)5); // but you can also use it as 8bit unsigned integer
+assert(ref->as<std::string>() == "5"); // or as as string
 ```
 
 Note, that these references (in contrast to c++-references) really do
