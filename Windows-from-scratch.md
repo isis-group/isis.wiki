@@ -21,7 +21,8 @@ the first configuration run
  - `BOOST_LIBRARYDIR=C:/Boost/lib` (note the uppercase BOOST)
  - `Boost_USE_STATIC_LIBS=TRUE`
  - `Boost_DEBUG=TRUE`
- - `BUILD_SHARED_LIBS=FALSE` (dll-build does not work yet)
+ - `ISIS_BUILD_DYNAMIC=FALSE` (dll-build does not work yet)
+ - `ISIS_BUILD_STATIC=TRUE` (dll-build does not work yet)
 
 # building the tests
 
