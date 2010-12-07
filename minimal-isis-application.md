@@ -50,12 +50,12 @@ int main(int argc, char **argv) {
         app.init( argc, argv); // if there is a problem, we just get no images and exit cleanly
 
         // get the first image from the loaded input data
-        data::Image &img=*app.images.front();
+        data::Image img=app.fetchImageAs<uint16_t>();
 
         //do "things" to it
         //.....
         
         // write the modified Data
-        app.autowrite(img));
+        app.autowrite(img);
 }
 ```
