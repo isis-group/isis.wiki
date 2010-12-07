@@ -96,7 +96,7 @@ data::TypePtr<int32_t> ptr( array, 5); // will get you into double-free-hell
 
 If you want to prevent automatic deletion specify `NonDeleter` as the
 deleter for the created `data::TypePtr`. Technically the deallocator
-will be ran, but (because it's NonDeleter) it will not do anything.
+will be run, but (because it's NonDeleter) it will not do anything.
 
 ```c++
 int32_t array[5];
