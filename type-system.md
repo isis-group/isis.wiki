@@ -85,7 +85,7 @@ data::TypePtr<int32_t> ptr(p , 5);
 data::TypePtr<int32_t> ptr(( int32_t * )calloc( 5, sizeof( int32_t ) ) , 5);
 ```
 
-Note, that `data::TypePtr` handles memory automatically. Which inclues
+Note, that `data::TypePtr` handles memory automatically. Which includes
 automatic deallocation. So the following will lead to undefined
 behaviour.
 
