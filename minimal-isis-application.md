@@ -32,8 +32,9 @@ target_link_libraries(isis_tutorial ${ISIS_LIB} ${ISIS_LIB_DEPENDS})
  - `ADD_DEFINITIONS(-D_ENABLE_LOG=1)` and `ADD_DEFINITIONS(-D_ENABLE_DEBUG=1)` enables the normal and the debug logging respectively. 
    - Note that this also affects which of the logging of the core
    library you can control. So, if `_ENABLE_DEBUG` is set to `0` here
-   and was `1` when compiling the library, you cannot set the debug
-   logging level there.
+   (but was `1` when compiling the core library), you cannot set the debug
+   logging level of the core library there. So you will not be able to switch off 
+   debug logging from the core.
 
 the source file
 ----------
