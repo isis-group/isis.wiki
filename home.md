@@ -45,6 +45,7 @@ To get you started, there are a number of documents:
     - error handling
     -  ... etc pp.
     - Examples
+    - [[common metadata|metadata]]
 
 - ImageIO plugins
     - Plugin API
