@@ -21,7 +21,7 @@ performingPhysician|string|
 numberOfAverages|u16bit|
 **readVec**|fvector4|the normalized direction vector of the read encoding in the scanner coordinate system
 **phaseVec**|fvector4|the normalized direction vector of the phase encoding in the scanner coordinate system
-**sliceVec*|fvector4|the normalized vector pointing from one slice to the next
+sliceVec|fvector4|the normalized vector pointing from one slice to the next (**if not given the normale on readVec/phaseVec will be used**)
 caPos|fvector4|position of ca (commissura anterior)
 cpPos|fvector4|position of cp (commissura posterior)
 repetitionTime|u16bit|An unsigned short value which represents the repetition time in milliseconds.
