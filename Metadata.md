@@ -19,9 +19,9 @@ transmitCoil|string|
 flipAngle|u16bit|
 performingPhysician|string|
 numberOfAverages|u16bit|
-**readVec**|fvector4|the normalized direction vector of the read encoding in the scanner coordinate system
-**phaseVec**|fvector4|the normalized direction vector of the phase encoding in the scanner coordinate system
-sliceVec|fvector4|the normalized vector pointing from one slice to the next (**if not given the normale on readVec/phaseVec will be used**)
+**rowVec**|fvector4|the normalized direction vector of the image-rows in the scanner coordinate system
+**columnVec**|fvector4|the normalized direction vector of the image-columns in the scanner coordinate system
+sliceVec|fvector4|the normalized vector pointing from one slice to the next (**if not given, it will be set as the normale on rowVec/columnVec**)
 caPos|fvector4|position of ca (commissura anterior)
 cpPos|fvector4|position of cp (commissura posterior)
 repetitionTime|u16bit|An unsigned short value which represents the repetition time in milliseconds.
