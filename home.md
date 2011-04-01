@@ -58,3 +58,12 @@ To get you started, there are a number of documents:
     - Examples
 
 - Python API
+
+### File Formats
+
+ - vista
+ - nifti
+ - dicom
+ - bruker
+
+### ImageIO Plugins
