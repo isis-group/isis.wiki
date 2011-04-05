@@ -63,7 +63,7 @@ To get you started, there are a number of documents:
 
  - vista
  - nifti
- - dicom
+ - [[dicom|ImageFormat_Dicom]]
  - bruker
 
 ### ImageIO Plugins
