@@ -114,4 +114,53 @@ The use of valgrind is highly recommended. There is a suppression file in the so
 
 Do `valgrind --show-below-main=yes --leak-check=full --show-reachable=yes --suppressions=../isis/valgrind.supp tests/CoreUtils/propMapTest` for example.
 
+You can also use valgrind to find the big dissipaters of memory:
 
+Run for example `valgrind --tool=massif --threshold=5.0 --time-unit=ms --depth=50 isisconv -in S40_act_MoCoSeries.nii -out /tmp/delme.nii -repn u8bit`. 
+This will create a file massif.out.##### (where ##### is the number of the process. This file can be _displayed_ using `ms_print`.
+
+So, for example `ms_print --threshold=30.0 --y=10 massif.out.22062` will display something like this:
+
+```
+    GB
+1.136^                                                            ::::::::    
+     |                                                     #######:       ::::
+     |                                                     #      :       :  :
+     |                        @@@@@@@::::::::::::::::::::::#      :       :  :
+     |                        @      :      :      :       #      :       :  :
+     |::::::::::@::::::::::::@@      :      :      :       #      :       :  :
+     |:         @      :     @@      :      :      :       #      :       :  :
+     |:         @      :     @@      :      :      :       #      :       :  :
+     |:         @      :     @@      :      :      :       #      :       :  @
+     |:         @      :     @@      :      :      :       #      :       :  @
+   0 +----------------------------------------------------------------------->s
+     0                                                                   143.3
+```
+
+ascii art, cool yea.... :-)
+
+Anyway. At the peak we're using about 1.15GB ram to convert a 600mb nifti file. This is __bad__.
+So lets start at the begining. Searching for the first big memory usage we find this:
+```
+--------------------------------------------------------------------------------
+  n       time(ms)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 16            940          139,232          117,091        22,141            0
+ 17            963          145,800          123,175        22,625            0
+ 18          1,015          116,368           93,123        23,245            0
+ 19          1,556      609,639,576      609,616,330        23,246            0
+ 20         20,236      609,639,576      609,616,330        23,246            0
+100.00% (609,616,330B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->99.98% (609,523,200B) 0x91C2BDB: nifti_image_load (in /usr/lib/libniftiio.so.2.0.0)
+| ->99.98% (609,523,200B) 0x91CBCD6: nifti_image_read (in /usr/lib/libniftiio.so.2.0.0)
+|   ->99.98% (609,523,200B) 0x8F90FE9: isis::image_io::ImageFormat_Nifti::load(std::list<isis::data::Chunk, std::allocator<isis::data::Chunk> >&, std::string const&, std::string const&) (imageFormat_Nifti.cpp:140)
+|     ->99.98% (609,523,200B) 0x5111E96: isis::data::IOFactory::loadFile(std::list<isis::data::Chunk, std::allocator<isis::data::Chunk> >&, boost::filesystem2::basic_path<std::string, boost::filesystem2::path_traits> const&, std::string, std::string) (io_factory.cpp:216)
+|       ->99.98% (609,523,200B) 0x51135AE: isis::data::IOFactory::load(std::list<isis::data::Chunk, std::allocator<isis::data::Chunk> >&, std::string const&, std::string, std::string) (io_factory.cpp:300)
+|         ->99.98% (609,523,200B) 0x5113742: isis::data::IOFactory::load(std::string const&, std::string, std::string) (io_factory.cpp:312)
+|           ->99.98% (609,523,200B) 0x5132884: isis::data::IOApplication::autoload(bool) (io_application.cpp:143)
+|             ->99.98% (609,523,200B) 0x4023BD: main (isisconv.cpp:11)
+|               
+->00.02% (93,130B) in 1+ places, all below ms_print's threshold (30.00%)
+```
+
+Seems like its an malloc caused by the libniftiio.so when reading the image into memory. Replacing that by an mmap would save 600MB ram here.....
