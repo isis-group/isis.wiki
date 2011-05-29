@@ -49,6 +49,6 @@ If standing in front of the magnet with the feet of the patient pointing towards
 * y: from top to bottom (ceiling to floor)
 * z: pointing away from you to the patients head
 
-[[Image(DICOM-OrientationDiagram-LPS_small.png)]]
+[[/images/DICOM-OrientationDiagram-LPS_small.png|frame|alt=The Dicom Space]]
 
 This image shows the default DICOM LPS "Axial" orientation, where the direction cosines are an identity matrix.
