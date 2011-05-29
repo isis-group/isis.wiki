@@ -40,4 +40,4 @@ int main(int argc, char **argv) {
 	app.autowrite(img);
 }
 ```
-Note that this programm (like the other examples as well) uses a simple CMakeLists.txt like in [the tutorial](minimal_isis_application).
+Note that this programm (like the other examples as well) uses a simple CMakeLists.txt like in [[the tutorial|minimal_isis_application]].

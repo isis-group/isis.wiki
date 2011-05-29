@@ -25,19 +25,19 @@ To get you started, there are a number of documents:
 
 - Installation on various platforms
 - HowTo build the source code
-    - [Linux](linux_from_scratch)
-    - [Windows](windows_from_scratch)
+    - [[Linux|linux_from_scratch]]
+    - [[Windows|windows_from_scratch]]
     - Mac
 - Examples
    - Tutorials
-     - [a minimal isis application](minimal_isis_application)
+     - [[a minimal isis application|minimal_isis_application]]
    - Application examples
-     - [extract diffusion directions and write the corresponding 4D data](extract_dwi)
+     - [[extract diffusion directions and write the corresponding 4D data|extract_dwi]]
 
 ### Developers
 
 - Core
-    - [the dynamic type system](type_system)
+    - [[the dynamic type system|type_system]]
     - property mapping
     - the chunk concept
     - image data
@@ -45,7 +45,7 @@ To get you started, there are a number of documents:
     - error handling
     -  ... etc pp.
     - Examples
-    - [common metadata](metadata)
+    - [[common metadata|metadata]]
 
 - ImageIO plugins
     - Plugin API
@@ -61,9 +61,9 @@ To get you started, there are a number of documents:
 
 ### File Formats
 
- - [vista](imageformat_vista)
+ - [[vista|imageformat_vista]]
  - nifti
- - [dicom](imageformat_dicom)
+ - [[dicom|imageformat_dicom]]
  - bruker
 
 ### ImageIO Plugins
