@@ -177,5 +177,5 @@ assert(ref->is<int32_t>()); // its of the type int32_t
 
 Because `data::ValuePtr` is a pointer, normal copy operations it will always be _cheap_. 
 Thus, copying `data::ValuePtrReference` will also be a cheap operation (unlike for `util::ValueReference`). 
-All copies share to the same memory, so changes there will affect all.
+All copies share the same memory, so changing the elements of one will affect all.
 
