@@ -55,7 +55,7 @@ util::Value<int32_t> a=5;
 
 ### Creation of a specific `Value` from other types.
 You can create `util::Value`s from other types, if they can be
-converted into the type of these `util::Value`.
+interpreted as the type of these `util::Value`.
 
 ```c++
 util::Value<float> a("5"); // or
@@ -63,7 +63,7 @@ util::Value<float> a="5";
 ```
 
 Trying to create a `util::Value` from a value which cannot be
-converted into the requested type will result in an
+interpreted as the requested type will result in an
 `boost::bad_lexical_cast`-exception raised at run-time.
 For example creating a `util::Value` of type `int32_t` from 5.5
 will fail. 
@@ -73,9 +73,9 @@ util::Value<int32_t> a("5.5"); // will raise boost::bad_lexical_cast
 util::Value<int32_t> a=5.5; // will raise boost::bad_lexical_cast as well
 ```
 
-Note, that no rounding is done in this initialisation. Thus trying to
-crate an ```int32_t``` from 5.5 as above results in the described
-exception. 
+Note, that this is only an interpretation. No conversion/rounding is done 
+in this initialisation. Thus trying to crate an ```int32_t``` from 5.5 as 
+above results in the described exception. 
 
 ### Simple creation of `data::ValuePtr`
 
@@ -127,7 +127,7 @@ Actually these references are safe pointers for classes derived from
 ```c++
 util::ValueReference ref=util::Value<int32_t>("5");
 
-assert(not ref.empty()); // there is a referenced value
+assert(not ref.isEmpty()); // there is a referenced value
 assert(ref->is<int32_t>()); // its of the type int32_t
 ```
 If not created from a value, references are empty and any value can be assigned.
@@ -136,11 +136,11 @@ If not created from a value, references are empty and any value can be assigned.
 util::ValueReference ref;
 util::Value<int32_t> a="5";
 
-assert(ref.empty()); // an reference without a referenced value is empty
+assert(ref.isEmpty()); // an reference without a referenced value is empty
 
 ref=a;
 
-assert(not ref.empty()); // now there is a referenced value
+assert(not ref.isEmpty()); // now there is a referenced value
 assert(ref->is<int32_t>()); // its of the type int32_t
 assert(ref->as<uint8_t>() == (uint8_t)5); // but you can also use it as 8bit unsigned integer
 assert(ref->as<std::string>() == "5"); // or as as string
@@ -157,7 +157,7 @@ will not have any effect on `ref`.
 ```c++
 data::ValuePtrReference ref=data::ValuePtr<int32_t>(( int32_t * )calloc( 5, sizeof( int32_t ) ) , 5);
 
-assert(not ref.empty()); // there is a referenced value
+assert(not ref.isEmpty()); // there is a referenced value
 assert(ref->is<int32_t>()); // its of the type int32_t
 ```
 If not created from a value, references are empty and any pointer can be assigned.
@@ -167,11 +167,11 @@ data::ValuePtrReference ref;
 data::ValuePtr<int32_t> ptr(( int32_t * )calloc( 5, sizeof( int32_t ) ) , 5);
 
 
-assert(ref.empty()); // an reference without a referenced pointer is empty
+assert(ref.isEmpty()); // an reference without a referenced pointer is empty
 
-ref=a;
+ref=ptr;
 
-assert(not ref.empty()); // now there is a referenced pointer
+assert(not ref.isEmpty()); // now there is a referenced pointer
 assert(ref->is<int32_t>()); // its of the type int32_t
 ```
 
