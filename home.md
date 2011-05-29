@@ -59,6 +59,8 @@ To get you started, there are a number of documents:
 
 - Python API
 
+- [[testing rules and tools|testing]]
+
 ### File Formats
 
  - [[vista|imageformat_vista]]
