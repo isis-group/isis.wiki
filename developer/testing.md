@@ -3,14 +3,14 @@
 Testing is very integral part of the ISIS development process and we make an effort to respect the methods of *Test Driven
 Development (TDD)* as far as possible. The core elements of TDD are build upon unit tests which are deeply integrated
 into the implementation process. Each implementation step provides a unit test case along with the implemented feature
-to provide a standardized way for testing the feature's functionallity.
+to provide a standardized way for testing the feature's functionality.
 
 ## Unit Test module
 
 The most general component in a testing tree structure is a unit test module. In general it is a binary file that performs the tests. 
 It consists of one (*single-file test module*) or a number of source files (*multi-file test module*) which can be compiled
 to an executable or a shared library file. It consists of four parts that are: the *setup*, the *body*, the *cleanup* and
-the *test runner*. If it's build as an executable then the test runnner is compiled in. As a shared library it is loaded by an
+the *test runner*. If it's build as an executable then the test runner is compiled in. As a shared library it is loaded by an
 external test runner.
 
 Within the ISIS project test modules are compiled as executables. Hence, to speed up the build process and to decrease the number
@@ -20,7 +20,7 @@ of linking stages, test modules should be rarely used. It's a good practice to p
 
 To support the unit test implementation, the ISIS project uses the
 [Boost Test Library](http://www.boost.org/doc/libs/1_41_0/libs/test/doc/html/index.html). It provides a set of c++
-macross which make it possible to implement a test case executable with just a few lines of code as one can see in this
+macros which make it possible to implement a test case executable with just a few lines of code as one can see in this
 small example:
 
 ```c++
@@ -47,7 +47,7 @@ This small code fragment provides enough to build an executable that runs the sp
 * The macro `BOOST_TEST_MODULE` defines the name of the test module.
 * The macro `BOOST_AUTO_TEST` provides the code for the framing helper functions and classes necessary to implement a test case. 
 
-The macro `BOOST_CHECK` provides access to assertion tests and produces a nicely formated output if there is anything
+The macro `BOOST_CHECK` provides access to assertion tests and produces a nicely formatted output if there is anything
 going wrong. So, if there is a time when `1 + 1` is not `2` anymore then the first test case will be marked as failed and
 writes an error message to stderr. Beside the `BOOST_CHECK` macro there are a number of additional tools that performs
 different actions in case of testing and errors. The boost unit test online documentation describes them with the following
@@ -89,7 +89,7 @@ BOOST_AUTO_TEST_CASE( my_test )
  1. uses the `BOOST_CHECK_MESSAGE` tool, is similar to approach 1., except that similar to the approach 3. displays an alternative error message specified as a second argument.
  1. uses the `BOOST_CHECK_EQUAL` tool and the functionality is similar to approach 1.. This approach is most attractive for checking equality of two variables, since in case of error it shows mismatched values.
 
-Both examples above contain the line `#include <boost/test/included/unit_test.hpp>` which includes ALL declarations and definitions used to get the test running without linking against the boost testing library. If one got a large number of test module files it might be a better idea to dynamicly link the executables against a pre-compiled library version of the UTF (Unit Testing Framework). More informations on this subject can be found in the chapter 
+Both examples above contain the line `#include <boost/test/included/unit_test.hpp>` which includes ALL declarations and definitions used to get the test running without linking against the boost testing library. If one got a large number of test module files it might be a better idea to dynamically link the executables against a pre-compiled library version of the UTF (Unit Testing Framework). More information on this subject can be found in the chapter 
 [Standalone library compilation](http://www.boost.org/doc/libs/1_41_0/libs/test/doc/html/utf/compilation/standalone.html) in the boost test user guide.
 
 ## Test Suites
@@ -140,7 +140,7 @@ So, for example `ms_print --threshold=30.0 --y=10 massif.out.22062` will display
 ascii art, cool yea.... :-)
 
 Anyway. At the peak we're using about 1.15GB ram to convert a 600mb nifti file. This is __bad__.
-So lets start at the begining. Searching for the first big memory usage we find this:
+So lets start at the beginning. Searching for the first big memory usage we find this:
 ```
 --------------------------------------------------------------------------------
   n       time(ms)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
