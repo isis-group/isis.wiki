@@ -2,4 +2,4 @@
 
 The Dicom standard describes it's default scanner space as follows:
 
-[[images/DICOM-OrientationDiagram-LPS_small.png|frame|alt=The Dicom Space]]
+[[/images/DICOM-OrientationDiagram-LPS_small.png|frame|alt=The Dicom Space]]
