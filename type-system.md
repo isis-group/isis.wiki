@@ -88,7 +88,7 @@ data::ValuePtr<int32_t> ptr(p , 5);
 data::ValuePtr<int32_t> ptr(( int32_t * )calloc( 5, sizeof( int32_t ) ) , 5);
 ```
 
-You will allways have to allocate memory in order to create a `data::ValuePtr` 
+You will always have to allocate memory in order to create a `data::ValuePtr` 
 but you won't have to care for that memory once the `data::ValuePtr` is created.
 `data::ValuePtr` handles the memory automatically. Which includes automatic 
 deallocation. So the following will lead to undefined behaviour.
@@ -98,7 +98,7 @@ int32_t array[5];
 data::ValuePtr<int32_t> ptr( array, 5); // will get you into double-free-hell
 ```
 
-If you want to prevent automatic deletion specify `NonDeleter` as the
+If you want to prevent automatic deallocation, specify `NonDeleter` as the
 deleter for the created `data::ValuePtr`. Technically the deallocator
 will be run, but (because it's NonDeleter) it will not do anything.
 But the of course is, again, up to you to free that memory.
@@ -150,7 +150,6 @@ assert(ref->as<std::string>() == "5"); // or as as string
 store a copy of the values. So deleting `a` from the example above
 will not have any effect on `ref`.
 
-
 ### creating `data::ValuePtrReference` from an existing ValuePtr
 
 `data::ValuePtrReference`s are used quite similar to `util::ValueReference`s.
@@ -176,7 +175,7 @@ assert(not ref.empty()); // now there is a referenced pointer
 assert(ref->is<int32_t>()); // its of the type int32_t
 ```
 
-Because `data::ValuePtr` is a pointer  normal copy operations it will allways be _cheap_. 
+Because `data::ValuePtr` is a pointer, normal copy operations it will always be _cheap_. 
 Thus, copying `data::ValuePtrReference` will also be a cheap operation (unlike for `util::ValueReference`). 
 All copies share to the same memory, so changes there will affect all.
 
