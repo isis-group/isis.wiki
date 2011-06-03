@@ -101,7 +101,7 @@ data::ValuePtr<int32_t> ptr( array, 5); // will get you into double-free-hell
 If you want to prevent automatic deallocation, specify `NonDeleter` as the
 deleter for the created `data::ValuePtr`. Technically the deallocator
 will be run, but (because it's NonDeleter) it will not do anything.
-But the of course is, again, up to you to free that memory.
+But in this case of course it is, again, up to you to free that memory.
 
 ```c++
 int32_t array[5];
@@ -112,7 +112,7 @@ data::ValuePtr<int32_t> ptr( array, 5, data::ValuePtr<int32_t>::NonDeleter());
 ## references of type objects
 
 There is a reference type for `util::Value` and `data::ValuePtr`
-objects, this can be used as a convenient type-free wrapper. 
+objects. This can be used as a convenient type-free wrapper. 
 
 Actually these references are safe pointers for classes derived from
 `ValueBase` / `ValuePtrBase`. Because of that they:
@@ -157,7 +157,7 @@ will not have any effect on `ref`.
 ```c++
 data::ValuePtrReference ref=data::ValuePtr<int32_t>(( int32_t * )calloc( 5, sizeof( int32_t ) ) , 5);
 
-assert(not ref.isEmpty()); // there is a referenced value
+assert(not ref.isEmpty()); // there is a referenced array pointer
 assert(ref->is<int32_t>()); // its of the type int32_t
 ```
 If not created from a value, references are empty and any pointer can be assigned.
