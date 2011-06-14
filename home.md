@@ -28,11 +28,13 @@ To get you started, there are a number of documents:
     - [[Linux|linux_from_scratch]]
     - [[Windows|windows_from_scratch]]
     - Mac
-- Examples
-   - Tutorials
-     - [[a minimal isis application|minimal_isis_application]]
-   - Application examples
-     - [[extract diffusion directions and write the corresponding 4D data|extract_dwi]]
+- Tutorials
+    - the basics
+        * [[a minimal isis application|minimal_isis_application]]
+        * [[basic math on voxel data (naive version)|minimal_math]]
+        * [[basic math on voxel data (functor version)|minimal_math_foreach_voxel]]
+- Application examples
+  - [[extract diffusion directions and write the corresponding 4D data|extract_dwi]]
 
 ### Developers
 
