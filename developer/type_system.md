@@ -49,7 +49,6 @@ boundary check. (OK ... actually there is one, if debug-logging was enabled for 
 ### Simple creation of `util::Value`
 
 ```c++
-util::Value<int32_t> a(5); // or
 util::Value<int32_t> a=5;
 ```
 
@@ -58,7 +57,6 @@ You can create `util::Value`s from other types, if they can be
 interpreted as the type of these `util::Value`.
 
 ```c++
-util::Value<float> a("5"); // or
 util::Value<float> a="5";
 ```
 
@@ -84,14 +82,18 @@ Create a `data::ValuePtr` from newly allocated memory.
 ```c++
 int32_t *p=( int32_t * )calloc( 5, sizeof( int32_t ) );
 data::ValuePtr<int32_t> ptr(p , 5);
-// or
-data::ValuePtr<int32_t> ptr(( int32_t * )calloc( 5, sizeof( int32_t ) ) , 5);
+```
+Or let the system do the allocation.
+
+```c++
+data::ValuePtr<int32_t> ptr(5);
 ```
 
-You will always have to allocate memory in order to create a `data::ValuePtr` 
-but you won't have to care for that memory once the `data::ValuePtr` is created.
-`data::ValuePtr` handles the memory automatically. Which includes automatic 
-deallocation. So the following will lead to undefined behaviour.
+Creation of a `data::ValuePtr` will allways be combined with a memory allocation 
+(either done by you or the system).
+You won't have to care for that memory once the `data::ValuePtr` is created, it 
+is handled automatically. Which includes automatic deallocation. So the following 
+will lead to undefined behaviour.
 
 ```c++
 int32_t array[5];
@@ -164,7 +166,7 @@ If not created from a value, references are empty and any pointer can be assigne
 
 ```c++
 data::ValuePtrReference ref;
-data::ValuePtr<int32_t> ptr(( int32_t * )calloc( 5, sizeof( int32_t ) ) , 5);
+data::ValuePtr<int32_t> ptr(5);
 
 
 assert(ref.isEmpty()); // an reference without a referenced pointer is empty
