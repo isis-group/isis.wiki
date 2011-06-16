@@ -33,6 +33,7 @@ To get you started, there are a number of documents:
      - [[a minimal isis application|minimal_isis_application]]
    - Application examples
      - [[extract diffusion directions and write the corresponding 4D data|extract_dwi]]
+     - [[Example for doing per voxel math|math_app]]
 
 ### Developers
 
@@ -43,8 +44,6 @@ To get you started, there are a number of documents:
     - image data
     - the logging system
     - error handling
-    -  ... etc pp.
-    - Examples
     - [[common metadata|metadata]]
 
 - ImageIO plugins
