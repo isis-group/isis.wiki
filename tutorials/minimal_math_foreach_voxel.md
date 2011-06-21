@@ -1,23 +1,29 @@
 # basic math on voxel data (functor version)
 
-So our previous example was needlessly slow because we seperately asked the image for every single voxel and the system checked the coordinates for each of this requests.
+So our previous example was needlessly slow because we seperately
+asked the image for every single voxel and the system checked the
+coordinates for each of this requests.
 
-This is a bit cumbersome. We just wanted to do our clamping on all the voxels. We actually didn't care for the size of the image. 
-We only asked the image for it so we can immediately feed that back into the `voxel` function inside our four loops. Which as well would be superfluous if we could just say "for each voxel do ...".
+This is a  bit cumbersome. We just wanted to clamp  all the voxels. We
+actually didn't  care for the  size of the  image.  We only  asked the
+image for it  to immediately feed that back  into the `voxel` function
+inside our four loops.  Which as well would be superfluous if we could
+just say "for each voxel do ...".
 
-Actually we can. The function `Image::foreachVoxel` simply applies a given functor on each voxel the image has. 
+Actually we  can. The function `Image::foreachVoxel`  simply applies a
+given functor on each voxel in the image.
 
 ## defining a voxel operation functor
 
-For the beginnig, we need a functor. `Image::foreachVoxel` accepts functors with the base `data::VoxelOp`. So lets create one.
+To  begin  with,  we  need a  functor.  `Image::foreachVoxel`  accepts
+functors with the base `data::VoxelOp`. So lets create one.
 
 
 ```c++
 class Threshold:public data::VoxelOp<unsigned short>{
 	unsigned short thres;
 public:
-	bool operator()(unsigned short &vox, const util::FixedVector<size_t, 4> &/*pos*/)
-	{
+	bool operator()(unsigned short &vox, const util::FixedVector<size_t, 4> &/*pos*/){
 		if(vox>thres)
 			vox=thres;
 	}
@@ -42,8 +48,8 @@ public:
 
 ## use the functor instead of the for loops
 
-Ok now we can get rid of the four loops from before and the `size` variable we needed to do the loops.
-Replace it by 
+Ok now we can get rid of the four nested loops and the `size` variable
+we needed to do the loops.  Replace it by
 
 ```c++
 Threshold doThres(app.parameters["thres"]->as<unsigned short>());
@@ -62,7 +68,7 @@ app.autowrite(img);
 
 ## the complete source code
 
-Here again, how the complete program should look like:
+Here again, the complete program:
 
 ```c++
 #include <DataStorage/io_application.hpp>
@@ -72,8 +78,7 @@ using namespace isis;
 class Threshold:public data::VoxelOp<unsigned short>{
 	unsigned short thres;
 public:
-	bool operator()(unsigned short &vox, const util::FixedVector<size_t, 4> &/*pos*/)
-	{
+	bool operator()(unsigned short &vox, const util::FixedVector<size_t, 4> &/*pos*/){
 		if(vox>thres)
 			vox=thres;
 	}
@@ -100,9 +105,13 @@ int main(int argc, char **argv) {
 
 ## conclusion
 
-While this program is actually not shorter than the one before, it is clearer and less error prone. For example you can't srcew the coordinates simply because there are none.
+While this program is actually not  shorter than the one before, it is
+clearer  and  less  error  prone.  For example  you  can't  srcew  the
+coordinates simply because there are none.
 
-And it is faster. First, less computations are necessary to access the voxels because the system can make assumptions about their processing order. 
-And, second no coordinate/boundary check is needed, because none are used to access the voxels.
+And it's faster. 
 
-
+1. less  computations are necessary  to access the voxels  because the
+   system  can make  assumptions  about their  processing  order.  
+1. no coordinate/boundary check  is needed, because none are  used to 
+   access the voxels.
