@@ -111,6 +111,50 @@ int32_t array[5];
 data::ValuePtr<int32_t> ptr( array, 5, data::ValuePtr<int32_t>::NonDeleter());
 ```
 
+## using type objects
+
+`util::Value`  and  `data::ValuePtr`  can  always be  used  as  their
+underlying basic types or their corresponding base.
+
+### using `util::Value` as basic type
+
+Each util::Value can be used as its type. This is done via an implicit
+cast to this type implemented  for each `util::Value`.  
+
+```c++
+void foo(int bar){}
+
+util::Value<int> five=5;
+int f=five; // each util::Value can be used as its type
+foo(five); // also as a parameter to functions
+```
+
+This  is using  an  `reinterpret_cast`  to the  basic  type. All  type
+checking is done at compile time. So its a cheap operation.
+
+Overloaded functions will work if they fit either the `util::Value` or the basic type (in this order)
+
+```c++
+void foo(float bar){} // will never be used
+void foo(int bar){} // will be used if the next line is commented out
+void foo(util::Value<int> bar){} // will be perferred
+
+
+util::Value<int> five=5;
+foo(five); // use as util::Value<int> or as int
+```
+### using `data::ValuePtr` as basic array
+
+`data::ValuePtr` provides the `[]`-operator  to access the elements of
+the underlying array. Although  `data::ValuePtr` does know its length,
+this operation is not range checked (like in the "normal" c-array)!
+
+```c++
+data::ValuePtr<int> five(5); 
+int x=five[4]; // just fine - get the last element
+int y=five[5]; // might crash - or not - bad in any case
+```
+
 ## references of type objects
 
 There is a reference type for `util::Value` and `data::ValuePtr`
