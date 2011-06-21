@@ -1,27 +1,29 @@
 # Type conversion 
 
 There are two kinds of type conversions available in isis at runtime.
-* The exact conversion used when creating value-objects from basic values. 
-* The automatic conversion is used when copying data from one type to another.
+* The exact conversion used when implicitely converting or creating value-objects. 
+* The automatic conversion is used when a conversion is explicitely requested.
 
 
 ## exact conversion at object creation (`util::Value` only)
 
-This simple conversion is used always used when a `util::Value` is
-created from a basic c/c++ value. It tries to lexically map the value
-exactly into the type of the `util::Value`. No rounding or any other
-change to the "value" is allowed. 
+This simple  conversion is  used always used  when a  `util::Value` is
+created from  a basic c/c++ value or  another `util::Value`-object. It
+tries  to  lexically  map the  value  exactly  into  the type  of  the
+`util::Value`.  No rounding  or any  other  change to  the "value"  is
+allowed.
 
 So, apart from the direct creation
 
 ```c++
-util::Value<int8_t> x=(int8_t)5;
+util::Value<int8_t>  x=(int8_t)5; // create from the basic type
 ```
 
 a exact conversion is also allowed:
 
 ```c++
-util::Value<int8_t> x="5";
+util::Value<int8_t>  x="5"; // create from a different basic type
+util::Value<int16_t> y=x; // create from a different util::Value
 ```
 
 But anything which would change the value like
@@ -32,6 +34,9 @@ util::Value<int8_t> x="5.5"; // again rounding would change the value
 
 util::Value<uint8_t> x=-5; // cannot be represented as unsigned 8 bit
 util::Value<uint8_t> x="500"; // again cannot be represented as unsigned 8 bit
+
+util::Value<uint16_t> x(500); // this is ok
+util::Value<uint8_t>  y=x // this isn't - 500 cannot be represented as unsigned 8 bit
 ```
 
 will throw an "bad lexical cast" exception because it would need the
@@ -41,19 +46,16 @@ The technical base of that is `boost::lexical_cast`. Check the
 [boost documentation](http://www.boost.org/doc/libs/1_35_0/libs/conversion/lexical_cast.htm)
 if you're interested in the details. 
 
-As only `util::Value` can be directly created from an existing value,
-this conversion applies only to that.
 
+## automatic conversion of typed objects (`util::Value` and `data::ValuePtr`)
 
-## automatic conversion between typed objects (`util::Value` and `data::ValuePtr`)
+The  automatic  conversion is  used  each  time  a type-conversion  is
+explicitly requested.
 
-The automatic conversion is used each time a value (or an array) is
-transferred between type-objects with different type. And when its
-explicitly requested, of course.
-This conversion is allowed to change the values if necessary and if
-the meaning is not lost (eg. rounding is allowed here).
-If an automatic conversion fails an error is sent to the logging
-system. But it will **not** raise an exception. 
+This conversion  is allowed to change  the values if  necessary and if
+the  meaning  is not  lost  (eg. rounding  is  allowed  here).  If  an
+automatic conversion fails an error is sent to the logging system. But
+it will **not** raise an exception.
 
 ### automatic conversion of `util::Value`
 
