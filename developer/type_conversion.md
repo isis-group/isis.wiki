@@ -1,16 +1,17 @@
 # Type conversion 
 
 There are two kinds of type conversions available in isis at runtime.
-* the exact conversion used when implicitely converting or creating value-objects
-* the automatic conversion is used when a conversion is explicitely requested
+
+* the exact conversion used when implicitly converting or creating value-objects
+* the automatic conversion is used when a conversion is explicitly requested
 
 
 ## exact conversion at object creation (`util::Value` only)
 
 This simple  conversion is  used always used  when a  `util::Value` is
-created from  a basic c/c++ value or  another `util::Value`. It
+copy-created  from a basic  c/c++ value  or another  `util::Value`. It
 tries  to  lexically  map the  value  exactly  into  the type  of  the
-`util::Value`.  No rounding  or any  other  change to  the "value"  is
+`util::Value`.   No rounding  or any  other change  to the  "value" is
 allowed.
 
 So, apart from the direct creation
@@ -26,6 +27,24 @@ util::Value<int8_t>  x="5"; // create from a different basic type
 util::Value<int16_t> y=x; // create from a different util::Value
 ```
 
+The  copy-creation  of `util::Value`  can  also  use  any instance  of
+`ValueBase`. So  you can  create an `util::Value`-object  from another
+without  knowing its  actual type.  This can  be usefull  for function
+parameters.
+
+```c++
+int int_foo(const util::_internal::ValueBase &ref){
+	util::Value<int> ret=ref; // convert-create from whatever it is
+	return ret; // return as int
+}
+
+util::Value<float> x=5; // create a float-value
+util::Value<short> y=5; // create a short-value
+
+int_foo(x); // use it as its base
+int_foo(y); // use it as its base
+```
+
 But anything which would change the value like
 
 ```c++
@@ -37,6 +56,8 @@ util::Value<uint8_t> x="500"; // again cannot be represented as unsigned 8 bit
 
 util::Value<uint16_t> x(500); // this is ok
 util::Value<uint8_t>  y=x // this isn't - 500 cannot be represented as unsigned 8 bit
+
+int_foo(util::Value<float>(M_PI)); // 3.14 cannot be represented as int
 ```
 
 will throw an "bad lexical cast" exception because it would need the
@@ -49,11 +70,11 @@ implicit type conversions are done by c++ itself.
 ```c++
 util::Value<float> v_float=M_PI; // create a float-value
 float c_float=v_float; // there is an implicit cast from util::Value<float> to float
-int c_int=v_float; // this also does an implicit cast from util::Value<float> to float (and then c++ does cast from float to int)
-// std::string c_string=v_float; // c++ does not know a cast from float to string - won't compile
-util::Value<std::string> v_string=static_cast<util::_internal::ValueBase&>(v_float); // but util::Value does (this is an implicit conversion at creation)
-util::Value<int> v_int=v_float; // so this will fail at runtime (conversion at creation cannot change values)
+int c_int=v_float; // the same implicit cast from util::Value<float> to float (and then c++ casts from float to int)
+std::string c_string=v_float; // c++ does not know a cast from float to string - won't compile
 ```
+
+
 
 The technical base of that is `boost::lexical_cast`. Check the
 [boost documentation](http://www.boost.org/doc/libs/1_35_0/libs/conversion/lexical_cast.htm)
@@ -66,7 +87,7 @@ The  automatic conversion  is  used  each time  a  type conversion  is
 explicitly requested for a value-object.
 
 This conversion  is allowed to change  the values if  necessary and if
-the  meaning  is not  lost  (eg. rounding  is  allowed  here).  If  an
+the general meaning is not lost (eg. rounding is allowed here).  If an
 automatic conversion fails an error is sent to the logging system. But
 it will **not** raise an exception.
 
