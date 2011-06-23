@@ -29,7 +29,7 @@ util::Value<int16_t> y=x; // create from a different util::Value
 
 The  copy-creation  of `util::Value`  can  also  use  any instance  of
 `ValueBase`. So  you can  create an `util::Value`-object  from another
-without  knowing its  actual type.  This can  be usefull  for function
+without  knowing its  actual type.  This can  be useful  for function
 parameters.
 
 ```c++
@@ -63,19 +63,19 @@ int_foo(util::Value<float>(M_PI)); // 3.14 cannot be represented as int
 will throw a "bad lexical cast" exception because it would need the
 value to be changed to fit into the target type. 
 
-There is  also no conversion  into the basic  types.  The only  type a
-value-object  can be  casted  to  is its  actual  base-type. But  some
-implicit type conversions are done by c++ itself.
+There is  also no general conversion  into the basic  types.  The only
+basic  type   a  value-object  can   be  casted  to,  is   its  actual
+base-type. But some implicit type conversions are done by c++ itself.
 
 ```c++
 util::Value<float> v_float=M_PI; // create a float-value
 float c_float=v_float; // there is an implicit cast from util::Value<float> to float
-int c_int=v_float; // the same implicit cast from util::Value<float> to float (and then c++ casts from float to int)
+int c_int=v_float; // the same implicit cast from util::Value<float> to float (and c++ casts from float to int)
 std::string c_string=v_float; // c++ does not know a cast from float to string - won't compile
 ```
 
 Remember that the  actual conversion is done at  runtime.  So, in many
-cases, you will not get a conversion error until you run the programm.
+cases, you will not get a conversion error until you run the program.
 
 The technical base of that is `boost::lexical_cast`. Check the
 [boost documentation](http://www.boost.org/doc/libs/1_35_0/libs/conversion/lexical_cast.htm)
@@ -121,8 +121,8 @@ util::Value<short> y=5; // create a short-value
 util::Value<std::string> z="Hello World"; // create a string
 
 int_foo(x); // ok - rounding will be done
-int_foo(y); // ok - no rounding neccessary
-int_foo(z); // cannot be convertet into int without loosing "meaning"
+int_foo(y); // ok - no rounding necessary
+int_foo(z); // cannot be converted into int without loosing "meaning"
 ```
 
 Maybe right now you thought: "If that works for ``as<std::string>``, I
@@ -154,3 +154,59 @@ std::cout << "x:" << x << " y:" << y << " z:" << z << std::endl;
 
 But that would've been to easy ...
 
+
+### automatic conversion of `data::ValuePtr`
+
+Besides rounding, the automatic  conversion of `data::ValuePtr` is also
+allowed to  use global scaling  and offset to  fit an array  of values
+into another type.
+
+The general rules are:
+
+- currently only real numbers,  `std::complex` out of real numbers and
+  `bool` are supported
+- if  possible scaling  is always  done  _around zero_  (zero in  the
+  source will also become zero in the target)
+- if  converting from  signed to  unsigned the  values will  be offset
+  (minimum of the source will become zero in the target)
+- if downscaling is done, a warning will be sent to the logging system
+- a conversion to floating point will never scale or offset
+- a conversion from  floating point to integral will  always scale up
+  to fill the whole range of the target type
+- a conversion from  integral to integral will never  scale up, and it
+  will only scale down if the source range does not fit into the range
+  of the target type
+- converting from real numbers  to std::complex is allowed, converting
+  from std::complex to real numbers isn't
+- when converting from `bool` "1" will be used for true, "0" for false
+- when converting  to `bool`,  anything but "0"  will become  true (no
+  scaling will be used)
+
+As  `data::ValuePtr`-objects are never  directly created  from values,
+there is no conversion at creation.
+
+The  most  basic  conversion function  is  `data::ValuePtr::copyToNew`
+which  actually creates  a new  `data::ValuePtr` of  a given  type and
+converts the data from the calling  `data::ValuePtr` into that.
+
+And again this is a member of the type-free base class. So you can use
+it without knowing the type of the source.
+
+```c++
+data::ValuePtr<int8_t> toInt8(const data::_internal::ValuePtrBase &src){
+	return src.copyToNew<int8_t>();//convert into an 8bit array regardless of the current type
+}
+
+data::ValuePtr<short> x(3); // create an array for short-values
+x[0]=std::numeric_limits<short>::min();
+x[1]=0;
+x[2]=std::numeric_limits<short>::max();
+
+data::ValuePtr<int> y(3); // create an array for int-values
+y[0]=std::numeric_limits<int>::min();
+y[1]=0;
+y[2]=std::numeric_limits<int>::max();
+
+std::cout << toInt8(x) << std::endl; // 3#-127|0|127
+std::cout << toInt8(y) << std::endl; // 3#-127|0|127
+```
