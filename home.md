@@ -41,6 +41,7 @@ To get you started, there are a number of documents:
 
 - Core
     - [[the dynamic type system|type_system]]
+        - [[convert via lexical mapping|lexical_mapping]]
     - property mapping
     - the chunk concept
     - image data
