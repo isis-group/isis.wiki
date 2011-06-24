@@ -64,6 +64,7 @@ util::Value<float> v_float=M_PI; // create a float-value
 float c_float=v_float; // there is an implicit cast from util::Value<float> to float
 int c_int=v_float; // the same implicit cast from util::Value<float> to float (and c++ casts from float to int)
 std::string c_string=v_float; // c++ does not know a cast from float to string - won't compile
+util::Value<std::string> v_string=v_float; // but isis does ...
 ```
 
 Remember that the  actual conversion is done at  runtime.  So, in many

@@ -75,7 +75,7 @@ But that would've been to easy ...
 
 Besides rounding, the automatic  conversion of `data::ValuePtr` is also
 allowed to  use global scaling  and offset to  fit an array  of values
-into another type.
+into one of another type.
 
 The general rules are:
 
@@ -98,12 +98,11 @@ The general rules are:
 - when converting  to `bool`,  anything but "0"  will become  true (no
   scaling will be used)
 
-As  `data::ValuePtr`-objects are never  directly created  from values,
-there is no conversion at creation.
+### copy convert an array from one `data::ValuePtr` to another when the target type is known
 
-The  most  basic  conversion function  is  `data::ValuePtr::copyToNew`
-which  actually creates  a new  `data::ValuePtr` of  a given  type and
-converts the data from the calling  `data::ValuePtr` into that.
+The most basic conversion function is `data::ValuePtr::copyToNew`.  It
+creates a new  `data::ValuePtr` of a given type  and converts the data
+from the calling `data::ValuePtr` into that.
 
 And again this is a member of the type-free base class. So you can use
 it without knowing the type of the source.
@@ -126,3 +125,37 @@ y[2]=std::numeric_limits<int>::max();
 std::cout << toInt8(x) << std::endl; // 3#-127|0|127
 std::cout << toInt8(y) << std::endl; // 3#-127|0|127
 ```
+
+### copy convert an array from one `data::ValuePtr` to another when the type is not known
+
+
+If  you don't  know the  type of  both, the  target and  the  source at
+compile time  you can use  `copyToNewByID`.  Because this  function is
+completely independent of the  type, it cannot return `data::ValuePtr`
+directly  (To instantiate a  `data::ValuePtr` you  have to  specify the
+type).   So instead  this function  returns `data::ValuePtrReference`.
+Instead of  the type itself this  functions expects the  runtime id of
+the type. This can be requested via `data::ValuePtr::staticID`. Do not
+use the number itself, it might change between the compiles.
+
+```c++
+data::ValuePtrReference all2(const data::_internal::ValuePtrBase &src,unsigned short ID){
+	return src.copyToNewByID(ID); // convert from whatever to whatever
+}
+
+static const unsigned short int8_ID=data::ValuePtr<int8_t>::staticID;
+
+data::ValuePtr<short> x(3); // create an array for short-values
+x[0]=std::numeric_limits<short>::min();
+x[1]=0;
+x[2]=std::numeric_limits<short>::max();
+
+data::ValuePtr<int> y(3); // create an array for int-values
+y[0]=std::numeric_limits<int>::min();
+y[1]=0;
+y[2]=std::numeric_limits<int>::max();
+
+std::cout << all2(x,int8_ID) << std::endl;
+std::cout << all2(y,int8_ID) << std::endl;
+```
+
