@@ -3,10 +3,12 @@
 The  automatic conversion  is  used  each time  a  type conversion  is
 explicitly requested for a value-object.
 
-This conversion  is allowed to change  the values if  necessary and if
-the general meaning is not lost (eg. rounding is allowed here).  If an
-automatic conversion fails an error is sent to the logging system. But
-it will **not** raise an exception. Thus the program will not abort.
+- This conversion  is allowed to change  the values if  necessary and 
+  if the general meaning is not lost (eg. rounding is allowed here).  
+- If an automatic conversion fails an error is sent to the logging 
+  system. But it will **not** raise an exception. Thus the program 
+  will not abort.
+- Rounding will always be done to the nearest integer
 
 ## automatic conversion of `util::Value`
 
@@ -58,7 +60,7 @@ print(y);
 print(z);
 ```
 
-Et voilà. You got an universal printing function for `util::Value`!
+Et voila. You got an universal printing function for `util::Value`!
 
 
 Of  course  you  could  have   just  used  the  ostream  function  for
@@ -81,22 +83,25 @@ The general rules are:
 
 - currently only real numbers,  `std::complex` out of real numbers and
   `bool` are supported
-- if  possible scaling  is always  done  _around zero_  (zero in  the
+- if possible, scaling  is always  done  _around zero_  (zero in  the
   source will also become zero in the target)
 - if  converting from  signed to  unsigned the  values will  be offset
   (minimum of the source will become zero in the target)
 - if downscaling is done, a warning will be sent to the logging system
 - a conversion to floating point will never scale or offset
-- a conversion from  floating point to integral will  always scale up
-  to fill the whole range of the target type
+- a conversion from  floating point to integral will  always scale (up 
+  or down) to fill the whole range of the target type
 - a conversion from  integral to integral will never  scale up, and it
   will only scale down if the source range does not fit into the range
   of the target type
 - converting from real numbers  to std::complex is allowed, converting
   from std::complex to real numbers isn't
-- when converting from `bool` "1" will be used for true, "0" for false
+- when converting from `bool`, "1" will be used for true and "0" for false
+  - but when converting to string the words "true"/"false" will be used
 - when converting  to `bool`,  anything but "0"  will become  true (no
   scaling will be used)
+  - but when converting from string "true","yes" and "y" will be interpret
+    as true, everything else will be false
 
 ### copy convert an array from one `data::ValuePtr` to another when the target type is known
 
