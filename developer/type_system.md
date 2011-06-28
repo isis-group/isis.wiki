@@ -12,6 +12,8 @@ int16_t                 |s16bit
 uint16_t                |u16bit
 int32_t                 |s32bit
 uint32_t                |u32bit
+int64_t                 |s64bit
+uint64_t                |u64bit
 float                   |float
 double                  |double
 util::rgb_color         |color    |struct{int8_t r,g,b;}
@@ -24,7 +26,7 @@ boost::gregorian::date  |date     |see [[date in boost|http://www.boost.org/doc/
 
   * for the common integer types refer to [[int8_t(3)|http://linux.die.net/man/3/int8_t]]
     * you may also  have a look at chapter 3 of http://www.agner.org/optimize/calling_conventions.pdf
-    * `long int` will be rejected by the type system because its length is inconsistent across compilers/platforms use `long long` (or, even better `int64_t`)
+    * `long int` will be rejected by the type system because its size is inconsistent across compilers/platforms. Use `long long` (or, even better, `int64_t`).
   * for invalid floating point values use `-inf`, because `NaN` compares "not equal" to itself
 
 ## Value and ValuePtr
