@@ -22,9 +22,10 @@ util::dvector4          |dvector4 |typedef of vector4\<double\>
 boost::posix_time::ptime|timestamp|see [[ptime in boost|http://www.boost.org/doc/libs/1_35_0/doc/html/date_time/posix_time.html#date_time.posix_time.ptime_class]]
 boost::gregorian::date  |date     |see [[date in boost|http://www.boost.org/doc/libs/1_35_0/doc/html/date_time/gregorian.html#date_time.gregorian.date_class]]
 
- * for the common integer types refer to [[int8_t(3)|http://linux.die.net/man/3/int8_t]]
- * you may also  have a look at chapter 3 of http://www.agner.org/optimize/calling_conventions.pdf
- * for invalid floating point values use `-inf`, because `NaN` compares "not equal" to itself
+  * for the common integer types refer to [[int8_t(3)|http://linux.die.net/man/3/int8_t]]
+    * you may also  have a look at chapter 3 of http://www.agner.org/optimize/calling_conventions.pdf
+    * `long int` will be rejected by the type system because its length is inconsistent across compilers/platforms use `long long` (or, even better `int64_t`)
+  * for invalid floating point values use `-inf`, because `NaN` compares "not equal" to itself
 
 ## Value and ValuePtr
 
