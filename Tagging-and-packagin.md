@@ -14,6 +14,4 @@ Before creating a tag of the source we have to handle the following tasks:
 After creating a tag the following steps have to be done before creating the actual package
 
  * checkout the origin/debian branch of the isis-group
- * adopt: - debian/changelog
-          - Changelog
-          - debian/control
+ * adopt: -- debian/changelog -- Changelog -- debian/control
