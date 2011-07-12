@@ -20,4 +20,4 @@ After creating a tag the following steps have to be done before creating the act
  * adopt: debian/control, debian/changelog
  * commit this changes ( git commit -am "debian stuff for tag *version* " )
  * push the debian branch to origin ( git push origin debian )
- * optionally tag the current debian branch ( git tag -a *version*-r ), where r denotes the revision number of the debian tag
+ * optionally tag the current debian branch ( git tag -a *version*-*r* ), where r denotes the revision number of the debian tag
