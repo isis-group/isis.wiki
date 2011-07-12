@@ -1,4 +1,6 @@
-#Tagging
+#Tagging and packaging
+
+##Tagging
 
 Before creating a tag of the source we have to handle the following tasks:
 
