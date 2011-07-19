@@ -1,0 +1,2 @@
+- in PropMap Möglichkeit für Substrukturen einführen, die Properties mit Dimensionalitäten unter der des Chunks halten (Aufnahmezeiten für einzelne schichten eines Volumen-Chunks)
+- streaming-io 
