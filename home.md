@@ -65,6 +65,7 @@ To get you started, there are a number of documents:
 - [[testing rules and tools|testing]]
 
 ### File Formats
+![There are n standards](http://imgs.xkcd.com/comics/standards.png)
 
  - [[vista|imageformat_vista]]
  - nifti
