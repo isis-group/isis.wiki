@@ -5,6 +5,7 @@
 
 1. dowload and upack [boost 1.35](http://sourceforge.net/project/showfiles.php?group_id=7586&package_id=8041) or newer
 2. run the following there 
+
 ```console
 bootstrap
 .\bjam --with-filesystem --with-regex --with-system --with-date_time --with-test --with-serialization link=static threading=single,multi install
