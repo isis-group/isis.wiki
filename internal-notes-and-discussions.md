@@ -6,3 +6,4 @@
 - move Value(Ptr)Base from _internal to util/base namespace to make usage more handy
 - add a static function ChunkBase::createByID to create Chunks of a type selected at runtime 
 (like ValuePtrBase::createByID for ValuePtr)
+- Image::getBytesPerVoxel is error prone - should be removed
