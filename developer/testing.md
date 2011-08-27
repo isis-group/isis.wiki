@@ -141,6 +141,7 @@ ascii art, cool yea.... :-)
 
 Anyway. At the peak we're using about 1.15GB ram to convert a 600mb nifti file. This is __bad__.
 So lets start at the beginning. Searching for the first big memory usage we find this:
+
 ```
 --------------------------------------------------------------------------------
   n       time(ms)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
