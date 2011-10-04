@@ -18,7 +18,7 @@ float                   |float
 double                  |double
 util::rgb_color         |color    |struct{int8_t r,g,b;}
 std::string             |string
-util::ivector4          |ivector4 |typedef of vector4\<int_32\>
+util::ivector4          |ivector4 |typedef of vector4\<int32_t\>
 util::fvector4          |fvector4 |typedef of vector4\<float\>
 util::dvector4          |dvector4 |typedef of vector4\<double\>
 boost::posix_time::ptime|timestamp|see [[ptime in boost|http://www.boost.org/doc/libs/1_35_0/doc/html/date_time/posix_time.html#date_time.posix_time.ptime_class]]
