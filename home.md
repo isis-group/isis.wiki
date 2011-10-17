@@ -35,7 +35,7 @@ To get you started, there are a number of documents:
         * [[basic math on voxel data (functor version)|minimal_math_foreach_voxel]]
 - Tutorials Python
     - the basics
-        * [[a minimal isis application|minimal_isis_application_python]]
+        * [[a minimal isis application|Minimal-isis-application-python]]
 - Application examples
   - [[extract diffusion directions and write the corresponding 4D data|extract_dwi]]
   - [[Example for doing per voxel math|math_app]]
