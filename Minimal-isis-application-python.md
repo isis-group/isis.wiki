@@ -1,4 +1,4 @@
-# a minimal isis app
+# a minimal isis app in python
 
 Let us create a minimal isis python application which runs from the command
 line and can read and write images.
