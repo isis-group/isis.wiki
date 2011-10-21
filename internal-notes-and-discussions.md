@@ -7,3 +7,6 @@
 - add a static function ChunkBase::createByID to create Chunks of a type selected at runtime 
 (like ValuePtrBase::createByID for ValuePtr)
 - Image::getBytesPerVoxel is error prone - should be removed
+- Image::copyToMemChunk is missleading, because ist not copying into an existing memchunk 
+  - maybe rename it to copyAsMemChunk
+- add a function to copy/convert images into ValuePtr's
