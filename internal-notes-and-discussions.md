@@ -10,3 +10,4 @@
 - Image::copyToMemChunk is missleading, because ist not copying into an existing memchunk 
   - maybe rename it to copyAsMemChunk
 - add a function to copy/convert images into ValuePtr's
+- change type of parameter dialect in load/write from std::string to istring
