@@ -5,9 +5,9 @@ explicitly requested for a value-object.
 
 - This conversion  is allowed to change  the values if  necessary and 
   if the general meaning is not lost (eg. rounding is allowed here).  
-- If an automatic conversion fails an error is sent to the logging 
-  system. But it will **not** raise an exception. Thus the program 
-  will not abort.
+- If an automatic conversion fails, an error is sent to the logging 
+  system. But it will **not** raise an exception. 
+    - Thus the program will not abort.
 - Rounding will always be done to the nearest integer
 
 ## automatic conversion of `util::Value`
@@ -16,18 +16,24 @@ Automatic conversions of `util::Value` are allowed to change the value
 through rounding. But  any further changing of the  data, like scaling
 or offset is forbidden.
 
-The most basic use of the automatic conversion is `util::Value::as`.
+### extract values of a specific type from any `Value` via `ValueBase::as`
+
+The most basic use of the automatic conversion on `Value`s is the member function `as`.
+
+If the target type is the actual type of the `Value`-object, a simple static_cast to that type is done.
+Otherwise, the automatic conversion described above will be used.
 
 ```c++
 util::Value<std::string> x="500.51"; // so we have a floating point number stored as string
-float y = x.as<float>(); // all fine, value can exactly be represented
-uint16_t y = x.as<uint16_t>(); // allowed although it will loose precision
-uint8_t  z = x.as<uint8_t>();  // not allowed, the rounded 501 won't fit into 8 bits
+
+std::string s = x.as<std::string>(); // no conversion, just an implicit cast to std::string
+float y = x.as<float>(); // conversion all fine, value can exactly be represented 
+uint16_t y = x.as<uint16_t>(); // conversion allowed although it will loose precision
+uint8_t  z = x.as<uint8_t>();  // conversion not allowed, the rounded 501 won't fit into 8 bits
 ```
 
 Again,  as `as`  is  actually implemented  in  the type  free base  of
-`util::Value` you can use it without even knowing the type.
-
+`util::Value` (`util::_internal::ValueBase`) you can use it without even knowing the type.
 
 ```c++
 int int_foo(const util::_internal::ValueBase &ref){
@@ -72,6 +78,23 @@ std::cout << "x:" << x << " y:" << y << " z:" << z << std::endl;
 
 But that would've been to easy ...
 
+### creating a copy of a `Value` (maybe of another type) without knowing the source and the target type (at compile time)
+
+If you as well do not know the target type, but can determine its typeid at runtime you can use `copyByID`.
+
+```c++
+util::ValueReference id_foo(const util::_internal::ValueBase &ref,unsigned short ID){
+	return ref.copyByID(ID); // return as whatever is requested
+}
+
+util::Value<float> x=M_PI; // create a float-value
+util::Value<short> y=5; // create a short-value
+util::Value<std::string> z="255.1"; // create a string
+
+std::cout << id_foo(x,util::Value<int>::staticID) << std::endl; // will be ok, rounding is allowed
+std::cout << id_foo(y,util::Value<uint8_t>::staticID) << std::endl; // will be ok, "5" fits into 8bit
+std::cout << id_foo(z,util::Value<uint8_t>::staticID) << std::endl; // will be ok, rounded 255 fits into 8bit
+```
 
 ## automatic conversion of `data::ValuePtr`
 
