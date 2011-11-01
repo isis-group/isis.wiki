@@ -1,6 +1,6 @@
 # lexical mapping at object creation (`util::Value` only)
 
-This simple  conversion is  used always used  when a  `util::Value` is
+This simple  conversion is  used when a  `util::Value` is
 copy-created  from a basic  c/c++ value  or another  `util::Value`. It
 tries  to  lexically  map the  value  exactly  into  the type  of  the
 `util::Value`.   No rounding  or any  other change  to the  "value" is
