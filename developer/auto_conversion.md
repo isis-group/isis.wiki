@@ -96,6 +96,40 @@ std::cout << id_foo(y,util::Value<uint8_t>::staticID) << std::endl; // will be o
 std::cout << id_foo(z,util::Value<uint8_t>::staticID) << std::endl; // will be ok, rounded 255 fits into 8bit
 ```
 
+### copy/convert the value from one `Value`-object to another without knowing anything about them
+
+Using the static function `ValueBase::convert`, you can also copy the value of any existing `Value`-object to another existing `Value`-object independent of their type. 
+
+The function will return false, if the conversion failed.
+
+```c++
+
+void from_to(const util::_internal::ValueBase &from,util::_internal::ValueBase &to){
+	if(util::_internal::ValueBase::convert(from,to)){
+		std::cout 
+			<< "All is good, converted " << from.toString(true) 
+			<< " to " << to.toString(true) << std::endl;
+	} else {
+		std::cout 
+			<< "Whoops, could not convert " << from.toString(true) 
+			<< " to " << to.getTypeName() << std::endl;
+	}
+	
+}
+
+util::Value<float> x; // create a float-value
+util::Value<short> y; // create a short-value
+util::Value<std::string> z; // create a string
+
+from_to(util::Value<int>(5),x); //ok
+from_to(util::Value<int>(5),y); //ok
+from_to(util::Value<int>(5),z); //ok
+
+from_to(util::Value<int>(50000),x);//ok
+from_to(util::Value<int>(50000),y);//will fail - if logging is enabled you will also get an error from the core
+from_to(util::Value<int>(50000),z);//ok
+```
+
 ## automatic conversion of `data::ValuePtr`
 
 Besides rounding, the automatic  conversion of `data::ValuePtr` is also
