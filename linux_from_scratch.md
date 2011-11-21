@@ -1,5 +1,5 @@
  - download [[boost 1.35|http://sourceforge.net/project/showfiles.php?group_id=7586&package_id=8041]] or newer
- - untar that and run `./configure --with-libraries=filesystem,regex,system,date_time,iostreams --without-icu` there
+ - untar that and run `./configure --with-libraries=filesystem,regex,system,date_time,iostreams --without-icu` there  (boost 1.47.0: `./bootstrap.sh --with-libraries=filesystem,regex,system,date_time,iostreams --without-icu` and then `./b2 link=static`)
  - add "python" there if you want to use the python interface
  - add "test" there if you want to build the tests
  - edit the Makefile and add `link=static` to `BJAM_CONFIG`
