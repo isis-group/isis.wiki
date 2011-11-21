@@ -28,6 +28,8 @@ To get you started, there are a number of documents:
     - [[Linux|linux_from_scratch]]
     - [[Windows|windows_from_scratch]]
     - Mac
+- HowTo build packages
+    - [[RPM|RPM]]
 - Tutorials C++
     - the basics
         * [[a minimal isis application|minimal_isis_application]]
