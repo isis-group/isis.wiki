@@ -12,4 +12,4 @@ you get 3 rpm-packages in the directory:
 
 `/usr/scr/redhat/RPMS/i386`
 
-Attention: You need to fit the version-numbers in the spec-files. 
+Attention: It could be, that you need to fit the version-numbers in the spec-files. 
