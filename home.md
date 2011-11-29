@@ -43,7 +43,7 @@ To get you started, there are a number of documents:
   - [[Example for doing per voxel math|math_app]]
 
 ### Developers
-
+- The doxygen generated API documentation can be found at [[http://isis-group.github.com/isis/doxygen/index.html]]
 - Core
     - [[the dynamic type system|type_system]]
         - [[convert via lexical mapping|lexical_mapping]]
