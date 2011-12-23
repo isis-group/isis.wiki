@@ -40,7 +40,8 @@ To get you started, there are a number of documents:
         * [[a minimal isis application|Minimal-isis-application-python]]
 - Application examples
   - [[extract diffusion directions and write the corresponding 4D data|extract_dwi]]
-  - [[example for doing per voxel math|math_app]]
+  - [[doing per voxel math|math_app]]
+  - [[averaging voxels based on a mask and a threshold|masked_av]]
 
 ### Developers
 - The doxygen generated API documentation can be found at [[http://isis-group.github.com/isis/doxygen/index.html]]
