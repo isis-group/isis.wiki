@@ -40,7 +40,7 @@ To get you started, there are a number of documents:
         * [[a minimal isis application|Minimal-isis-application-python]]
 - Application examples
   - [[extract diffusion directions and write the corresponding 4D data|extract_dwi]]
-  - [[Example for doing per voxel math|math_app]]
+  - [[example for doing per voxel math|math_app]]
 
 ### Developers
 - The doxygen generated API documentation can be found at [[http://isis-group.github.com/isis/doxygen/index.html]]
@@ -73,7 +73,7 @@ To get you started, there are a number of documents:
 ![There are n standards](http://imgs.xkcd.com/comics/standards.png)
 
  - [[vista|imageformat_vista]]
- - nifti
+ - [[nifti|http://nifti.nimh.nih.gov/nifti-1/documentation/nifti1fields]]
  - [[dicom|imageformat_dicom]]
  - bruker
 
