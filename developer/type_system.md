@@ -16,7 +16,8 @@ int64_t                 |s64bit
 uint64_t                |u64bit
 float                   |float
 double                  |double
-util::rgb_color         |color    |struct{int8_t r,g,b;}
+util::color24           |color    |struct{uint8_t r,g,b;}
+util::color48           |color    |struct{uint16_t r,g,b;}
 std::string             |string
 util::ivector4          |ivector4 |typedef of vector4\<int32_t\>
 util::fvector4          |fvector4 |typedef of vector4\<float\>
@@ -205,7 +206,7 @@ will not have any effect on `ref`.
 `data::ValuePtrReference`s are used quite similar to `util::ValueReference`s.
 
 ```c++
-data::ValuePtrReference ref=data::ValuePtr<int32_t>(( int32_t * )calloc( 5, sizeof( int32_t ) ) , 5);
+data::ValuePtrReference ref=data::ValuePtr<int32_t>(5);
 
 assert(not ref.isEmpty()); // there is a referenced array pointer
 assert(ref->is<int32_t>()); // its of the type int32_t
