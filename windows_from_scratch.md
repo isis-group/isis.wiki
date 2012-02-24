@@ -37,6 +37,10 @@ tools\build\v2\b2.exe --prefix=%HOMEPATH%\Documents\Prog\ --with-filesystem --wi
 
 This will install the boost libraries filesystem, iostreams, test, regex, system and date_time into ``%HOMEPATH%\Documents\Prog\``
 
+### get cmake
+
+Download and install [cmake](http://www.cmake.org/files/v2.8/cmake-2.8.7-win32-x86.exe) 
+
 ### get isis
 
 Download [isis 0.4.7](https://github.com/isis-group/isis/zipball/release/0.4.7) or the [HEAD](https://github.com/isis-group/isis/zipball/master) and unpack it into ``%HOMEPATH%\Documents\Prog\``.
