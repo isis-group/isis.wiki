@@ -1,73 +1,80 @@
 # building on Windows
 
-## building the core library
-### building and installing boost
+## prepare building environment
+### get the gcc
 
-1. dowload and upack [boost 1.35](http://sourceforge.net/project/showfiles.php?group_id=7586&package_id=8041) or newer
-2. run the following there 
+Although isis should compile with other compilers as well, wie recommend  gcc 4.2 or newer.
+You can get mingw at http://sourceforge.net/projects/mingw/files/MinGW/Base/gcc/Version4/.
+Or you just get the QT SDK from http://qt.nokia.com/downloads, this might get handy later anyway, 
+and you get an IDE for free.
+
+### create a building dir
+
+It is up to you where to put your stuff, we suggest a common base directory ``%HOMEPATH%\Documents\Prog``
 
 ```console
-bootstrap
-.\bjam --with-filesystem --with-regex --with-system --with-date_time --with-test --with-serialization link=static threading=single,multi install
+mkdir %HOMEPATH%\Documents\Prog
 ```
 
-This will install the boost libraries filesystem, regex, system and date_time into `C:\Boost`
+### get zlib and libbz2 (you will need them for the compressed io proxies)
+get the [zlib dev package](http://gnuwin32.sourceforge.net/downlinks/zlib-lib-zip.php) 
+and the [bzip dev package](http://gnuwin32.sourceforge.net/downlinks/bzip2-lib-zip.php) and unpack them into ``%HOMEPATH%\Documents\Prog``
 
+You should now have three the directories ``include``, ``lib`` and ``manifest`` inside ``%HOMEPATH%\Documents\Prog``
+
+### building and installing boost
+
+1. dowload [boost](http://sourceforge.net/projects/boost/files/boost/1.48.0/boost_1_48_0.zip/download) and unpack it into ``%HOMEPATH%\Documents\Prog`` as well. This creates a directory ``boost_1_48_0`` there.
+
+2. You'll need the mingw environment varibles to be set for the next steps. If you installed the QT SDK, it did set up a `special` terminal with those variables already set. Use it!
+
+3. inside ``%HOMEPATH%\Documents\Prog\boost_1_48_0`` run
+
+```console
+bootstrap mingw
+tools\build\v2\b2.exe --prefix=%HOMEPATH%\Documents\Prog\ --with-filesystem --with-regex --with-date_time --with-iostreams --with-test -sZLIB_INCLUDE="%HOMEPATH%\Documents\Prog\include" -sZLIB_LIBPATH="%HOMEPATH%\Documents\Prog\lib" -sZLIB_BINARY=libz -sBZIP2_INCLUDE="%HOMEPATH%\Documents\Prog\include" -sBZIP2_LIBPATH="%HOMEPATH%\Documents\Prog\lib" -sBZIP2_BINARY=libbz2 variant=release link=static toolset=gcc install
+```
+
+This will install the boost libraries filesystem, iostreams, test, regex, system and date_time into ``%HOMEPATH%\Documents\Prog\``
+
+### get isis
+
+Download [isis 0.4.7](https://github.com/isis-group/isis/zipball/release/0.4.7) or the [HEAD](https://github.com/isis-group/isis/zipball/master) and unpack it into ``%HOMEPATH%\Documents\Prog\``.
+
+## building the core library
 ### cmake based configuration of the isis core library
 
-Add the following entries in the cmake configuration dialog __before__
-the first configuration run
+Inside the unpacked isis directory create a directory ``build``, enter it and run.
+```console
+cmake -DCMAKE_INCLUDE_PATH=%HOMEPATH%\Documents\Prog\include -DCMAKE_LIBRARY_PATH=%HOMEPATH%\Documents\Prog\lib -DBOOST_ROOT=%HOMEPATH%\Documents\Prog -G "MinGW Makefiles" ..
+```
+If you want to start over cleanly anytime later delete everything in this directory and repeat this step.
 
- - `BOOST_INCLUDEDIR=C:/Boost/include/boost-1_35` (note the uppercase BOOST)
- - `BOOST_LIBRARYDIR=C:/Boost/lib` (note the uppercase BOOST)
- - `Boost_USE_STATIC_LIBS=TRUE`
- - `Boost_DEBUG=TRUE`
- - `ISIS_BUILD_DYNAMIC=FALSE` (dll-build does not work yet)
- - `ISIS_BUILD_STATIC=TRUE` (dll-build does not work yet)
+### usefull settings
 
-## building the tests
+From now on you can run the cmake GUI using this directory ans build directory to change the build settings. The following might be of some interest:
 
-The tests use the boost test framework which wasn't configured when you built the core. So you have to do the boost config again. Which means in the cmake-config of the tests (in isis/tests) you have to set the following __before__
-the first configuration run
+ - ``CMAKE_BUILD_TYPE`` should be either "release" or "debug". Usualy you'll want "release", use "debug" if you suspect there is a bug in isis (which of course is **very** unlikely :-) ) and you want to debug it
+ - ``ISIS_DEBUG_LOG`` enables additional logging code which might be usefull for debugging (be carfull, it makes isis very slow)
+ - ``ISIS_BUILD_TESTS`` this creates some command line programs in ``build\tests`` to test specific parts of isis (some test are currently broken)
+ - ``ISIS_QT4`` builds the qt4 adapter for isis (you will be asked for the path to the qmake.exe)
+ - ``ISIS_IOPLUGIN_...`` builds the plugin used to read/write the specific fileformat (some plugins are enabled by default as they don't have any additional dependencies)
 
- - `BOOST_INCLUDEDIR=C:/Boost/include/boost-1_35` (note the uppercase BOOST)
- - `BOOST_LIBRARYDIR=C:/Boost/lib` (note the uppercase BOOST)
- - `Boost_USE_STATIC_LIBS=TRUE`
- - `Boost_DEBUG=TRUE`
+### building isis
 
-Then after a successfull configuration, generate, open the solution file ISIS_TESTSUITE in VStudio and try to compile some tests.
-
-## building the plugins
-
-Like every programm which uses the isis-core library, the plugins have to be configured with cmake.
-And that needs the `ISIS_DIR`-Path to be set to the directory where `ISISConfig.cmake` is.
-So:
-
-1. run cmake on the source-dir `lib/ImageIO`
-2. set `ISIS_DIR` in needed
-3. disable every plugin except the NULL plugin (for now)
-4. generate the solution for VStudio and try to compile it (as the null-plugin has no external dependancy this should work)
-
-### the gz-proxy
-
-1. build a static zlib
-    1. get [zlib125](http://prdownloads.sourceforge.net/libpng/zlib125.zip?download) or newer and unzip that
-    2. in `zlib-1.2.5\contrib\masmx86` run `bld_ml32.bat` (this will need `ml` to be in the `PATH`, so run it in the command shell of visual studio)
-    3. open `zlib-1.2.5\contrib\vstudio\vc10\zlibvc.sln`
-    4. in VStudio make sure you use the the same runtime-library as isis does (multithreaded-DLL by default) and compile zlibstat
-2. build the gz proxy
-    1. in the cmake-configuration of `lib/ImageIO` enable the gz_proxy
-    2. run the configuration (this will probably complain about missing `INCPATH_GZIP` and `LIB_Z`
-    3. set `INCPATH_GZIP` to `zlib-1.2.5` and `LIB_Z` to `zlib-1.2.5/contrib/vstudio/vc10/x86/ZlibStatRelease/zlibstat.lib` (which you just built)
-    4. now configuration and generation should be successfull
-    5. open `ISIS_IMAGE_IO.sln` and build `isisImageFormat_gz_proxy`
+run 
+```console
+mingw32-make.exe install
+```
+to build and install the isis libraries (and all configured modules/plugins) into ``%HOMEPATH%\Documents\Prog\``
 
 ## Notes
 - [[http://www.dependencywalker.com/]] might be usefull.
-- If you ever get C2589 or any other weird error in code like
+- for Visual C++ builds
+  - If you ever get C2589 or any other weird error in code like
 `std::numeric_limits<int32_t>::max()` or anything with a `max` or
 `min` in it. Throw your chair at Steve Ballmer, tell his developers
 that macros are generally a bad thing (especially if those macros are
 called "max") and then put a `#define NOMINMAX 1` __before__ any
 include in your source. 
-- if you get an symbol conflict error with `MSVCRT` make sure that all components are compiled using the same runtime library (should be multithreaded-dll)
+  - if you get a symbol conflict error with `MSVCRT` make sure that all components are compiled using the same runtime library (should be multithreaded-dll)
