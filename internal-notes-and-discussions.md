@@ -4,3 +4,4 @@
 
 ### Proposed API changes
 - change type of parameter dialect in load/write from std::string to istring
+- change name of ValuePtr to ValueArray
