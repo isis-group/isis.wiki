@@ -5,3 +5,4 @@
 ### Proposed API changes
 - change type of parameter dialect in load/write from std::string to istring
 - change name of ValuePtr to ValueArray
+- rename type_*.{ch}pp files to value_*.{ch}pp - should reduce confusion
