@@ -1,4 +1,4 @@
-# automatic conversion of value-objects (`util::Value` and `data::ValuePtr`)
+# automatic conversion of value-objects (`util::Value` and `data::ValueArray`)
 
 The  automatic conversion  is  used  each time  a  type conversion  is
 explicitly requested for a value-object.
@@ -130,9 +130,9 @@ from_to(util::Value<int>(50000),y);//will fail - if logging is enabled you will 
 from_to(util::Value<int>(50000),z);//ok
 ```
 
-## automatic conversion of `data::ValuePtr`
+## automatic conversion of `data::ValueArray`
 
-Besides rounding, the automatic  conversion of `data::ValuePtr` is also
+Besides rounding, the automatic  conversion of `data::ValueArray` is also
 allowed to  use global scaling  and offset to  fit an array  of values
 into one of another type.
 
@@ -160,26 +160,26 @@ The general rules are:
   - but when converting from string "true","yes" and "y" will be interpret
     as true, everything else will be false
 
-### copy convert an array from one `data::ValuePtr` to another when the target type is known
+### copy convert an array from one `data::ValueArray` to another when the target type is known
 
-The most basic conversion function is `data::ValuePtr::copyToNew`.  It
-creates a new  `data::ValuePtr` of a given type  and converts the data
-from the calling `data::ValuePtr` into that.
+The most basic conversion function is `data::ValueArray::copyToNew`.  It
+creates a new  `data::ValueArray` of a given type  and converts the data
+from the calling `data::ValueArray` into that.
 
 And again this is a member of the type-free base class. So you can use
 it without knowing the type of the source.
 
 ```c++
-data::ValuePtr<int8_t> toInt8(const data::_internal::ValuePtrBase &src){
+data::ValueArray<int8_t> toInt8(const data::ValueArrayBase &src){
 	return src.copyToNew<int8_t>();//convert into an 8bit array regardless of the current type
 }
 
-data::ValuePtr<short> x(3); // create an array for short-values
+data::ValueArray<short> x(3); // create an array for short-values
 x[0]=std::numeric_limits<short>::min();
 x[1]=0;
 x[2]=std::numeric_limits<short>::max();
 
-data::ValuePtr<int> y(3); // create an array for int-values
+data::ValueArray<int> y(3); // create an array for int-values
 y[0]=std::numeric_limits<int>::min();
 y[1]=0;
 y[2]=std::numeric_limits<int>::max();
@@ -188,31 +188,31 @@ std::cout << toInt8(x) << std::endl; // 3#-127|0|127
 std::cout << toInt8(y) << std::endl; // 3#-127|0|127
 ```
 
-### copy convert an array from one `data::ValuePtr` to another when the type is not known
+### copy convert an array from one `data::ValueArray` to another when the type is not known
 
 
 If  you don't  know the  type of  both, the  target and  the  source at
 compile time  you can use  `copyToNewByID`.  Because this  function is
-completely independent of the  type, it cannot return `data::ValuePtr`
-directly  (To instantiate a  `data::ValuePtr` you  have to  specify the
-type).   So instead  this function  returns `data::ValuePtrReference`.
+completely independent of the  type, it cannot return `data::ValueArray`
+directly  (To instantiate a  `data::ValueArray` you  have to  specify the
+type).   So instead  this function  returns `data::ValueArrayReference`.
 Instead of  the type itself this  functions expects the  runtime id of
-the type. This can be requested via `data::ValuePtr::staticID`. Do not
+the type. This can be requested via `data::ValueArray::staticID`. Do not
 use the number itself, it might change between the compiles.
 
 ```c++
-data::ValuePtrReference all2(const data::_internal::ValuePtrBase &src,unsigned short ID){
+data::ValueArrayReference all2(const data::ValueArrayBase &src,unsigned short ID){
 	return src.copyToNewByID(ID); // convert from whatever to whatever
 }
 
-static const unsigned short int8_ID=data::ValuePtr<int8_t>::staticID;
+static const unsigned short int8_ID=data::ValueArray<int8_t>::staticID;
 
-data::ValuePtr<short> x(3); // create an array for short-values
+data::ValueArray<short> x(3); // create an array for short-values
 x[0]=std::numeric_limits<short>::min();
 x[1]=0;
 x[2]=std::numeric_limits<short>::max();
 
-data::ValuePtr<int> y(3); // create an array for int-values
+data::ValueArray<int> y(3); // create an array for int-values
 y[0]=std::numeric_limits<int>::min();
 y[1]=0;
 y[2]=std::numeric_limits<int>::max();

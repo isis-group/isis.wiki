@@ -1,6 +1,6 @@
 # The dynamic type system
 
-Isis features a run-time type system based on the classes `util::Value` and `data::ValuePtr`. These templated classes form objects which can store any of the data types known to isis. They then know their own type specified by an internal ID.
+Isis features a run-time type system based on the classes `util::Value` and `data::ValueArray`. These templated classes form objects which can store any of the data types known to isis. They then know their own type specified by an internal ID.
 
 ## known data types
 
@@ -30,22 +30,22 @@ boost::gregorian::date  |date     |see [[date in boost|http://www.boost.org/doc/
     * `long int` will be rejected by the type system because its size is inconsistent across compilers/platforms. Use `long long` (or, even better, `int64_t`).
   * for invalid floating point values use `-inf`, because `NaN` compares "not equal" to itself
 
-## Value and ValuePtr
+## Value and ValueArray
 
-As already mentioned the template classes `util::Value` and `data::ValuePtr`
+As already mentioned the template classes `util::Value` and `data::ValueArray`
 are the foundation of the type system of isis.
 They are derived from the non templated type-free classes `ValueBase` and
-`ValuePtrBase`. Thus, through polymorphy, pointers or references to 
-`util::Value` or `data::ValuePtr` can be used as pointers/references to these 
+`ValueArrayBase`. Thus, through polymorphy, pointers or references to 
+`util::Value` or `data::ValueArray` can be used as pointers/references to these 
 base classes. This makes them independent from their actual type. 
 
-`ValueBase` and `ValuePtrBase` provide interface functions to, for example,
+`ValueBase` and `ValueArrayBase` provide interface functions to, for example,
 determine the ID and the according (human readable) name of the stored
 data type.
 
 While `util::Value`s can be used to store scalar values of a given type, 
-`data::ValuePtr` is designed as a smart pointer to arrays of the given type.
-The elements of a `data::ValuePtr` can be accessed via the `[]`-operator just 
+`data::ValueArray` is designed as a smart pointer to arrays of the given type.
+The elements of a `data::ValueArray` can be accessed via the `[]`-operator just 
 like the elements of a normal c-array. And like for the c-arrays there is no 
 boundary check. (OK ... actually there is one, if debug-logging was enabled for the compile.)
 
@@ -80,45 +80,45 @@ Note, that this is only an interpretation. No conversion/rounding is done
 in this initialisation. Thus trying to crate an ```int32_t``` from 5.5 as 
 above results in the described exception. 
 
-### Simple creation of `data::ValuePtr`
+### Simple creation of `data::ValueArray`
 
-Create a `data::ValuePtr` from newly allocated memory.
+Create a `data::ValueArray` from newly allocated memory.
 
 ```c++
 int32_t *p=( int32_t * )calloc( 5, sizeof( int32_t ) );
-data::ValuePtr<int32_t> ptr(p , 5);
+data::ValueArray<int32_t> ptr(p , 5);
 ```
 Or let the system do the allocation.
 
 ```c++
-data::ValuePtr<int32_t> ptr(5);
+data::ValueArray<int32_t> ptr(5);
 ```
 
-Creation of a `data::ValuePtr` will allways be combined with a memory allocation 
+Creation of a `data::ValueArray` will allways be combined with a memory allocation 
 (either done by you or the system).
-You won't have to care for that memory once the `data::ValuePtr` is created, it 
+You won't have to care for that memory once the `data::ValueArray` is created, it 
 is handled automatically. Which includes automatic deallocation. So the following 
 will lead to undefined behaviour.
 
 ```c++
 int32_t array[5];
-data::ValuePtr<int32_t> ptr( array, 5); // will get you into double-free-hell
+data::ValueArray<int32_t> ptr( array, 5); // will get you into double-free-hell
 ```
 
 If you want to prevent automatic deallocation, specify `NonDeleter` as the
-deleter for the created `data::ValuePtr`. Technically the deallocator
+deleter for the created `data::ValueArray`. Technically the deallocator
 will be run, but (because it's NonDeleter) it will not do anything.
 But in this case of course it is, again, up to you to free that memory.
 
 ```c++
 int32_t array[5];
-// will be ok, because this ValuePtr will not deallocate the handled memory
-data::ValuePtr<int32_t> ptr( array, 5, data::ValuePtr<int32_t>::NonDeleter());
+// will be ok, because this ValueArray will not deallocate the handled memory
+data::ValueArray<int32_t> ptr( array, 5, data::ValueArray<int32_t>::NonDeleter());
 ```
 
 ## using type objects
 
-`util::Value`  and  `data::ValuePtr`  can  always be  used  as  their
+`util::Value`  and  `data::ValueArray`  can  always be  used  as  their
 underlying basic types or their corresponding base.
 
 ### using `util::Value` as basic type
@@ -148,28 +148,28 @@ void foo(util::Value<int> bar){} // will be perferred
 util::Value<int> five=5;
 foo(five); // use as util::Value<int> or as int
 ```
-### using `data::ValuePtr` as basic array
+### using `data::ValueArray` as basic array
 
-`data::ValuePtr` provides the `[]`-operator  to access the elements of
-the underlying array. Although  `data::ValuePtr` does know its length,
+`data::ValueArray` provides the `[]`-operator  to access the elements of
+the underlying array. Although  `data::ValueArray` does know its length,
 this operation is not range checked (like in the "normal" c-array)!
 
 ```c++
-data::ValuePtr<int> five(5); 
+data::ValueArray<int> five(5); 
 int x=five[4]; // just fine - get the last element
 int y=five[5]; // might crash - or not - bad in any case
 ```
 
 ## references of type objects
 
-There is a reference type for `util::Value` and `data::ValuePtr`
+There is a reference type for `util::Value` and `data::ValueArray`
 objects. This can be used as a convenient type-free wrapper. 
 
 Actually these references are safe pointers for classes derived from
-`ValueBase` / `ValuePtrBase`. Because of that they:
+`ValueBase` / `ValueArrayBase`. Because of that they:
 
  * have to be dereferenced before using them as
-   `ValueBase`/`ValuePtrBase` 
+   `ValueBase`/`ValueArrayBase` 
  * can be empty (means they don't contain any value and don't have a
    type) 
 
@@ -201,12 +201,12 @@ assert(ref->as<std::string>() == "5"); // or as as string
 store a copy of the values. So deleting `a` from the example above
 will not have any effect on `ref`.
 
-### creating `data::ValuePtrReference` from an existing ValuePtr
+### creating `data::ValueArrayReference` from an existing ValueArray
 
-`data::ValuePtrReference`s are used quite similar to `util::ValueReference`s.
+`data::ValueArrayReference`s are used quite similar to `util::ValueReference`s.
 
 ```c++
-data::ValuePtrReference ref=data::ValuePtr<int32_t>(5);
+data::ValueArrayReference ref=data::ValueArray<int32_t>(5);
 
 assert(not ref.isEmpty()); // there is a referenced array pointer
 assert(ref->is<int32_t>()); // its of the type int32_t
@@ -214,8 +214,8 @@ assert(ref->is<int32_t>()); // its of the type int32_t
 If not created from a value, references are empty and any pointer can be assigned.
 
 ```c++
-data::ValuePtrReference ref;
-data::ValuePtr<int32_t> ptr(5);
+data::ValueArrayReference ref;
+data::ValueArray<int32_t> ptr(5);
 
 
 assert(ref.isEmpty()); // an reference without a referenced pointer is empty
@@ -226,7 +226,7 @@ assert(not ref.isEmpty()); // now there is a referenced pointer
 assert(ref->is<int32_t>()); // its of the type int32_t
 ```
 
-Because `data::ValuePtr` is a pointer, normal copy operations it will always be _cheap_. 
-Thus, copying `data::ValuePtrReference` will also be a cheap operation (unlike for `util::ValueReference`). 
+Because `data::ValueArray` is a pointer, normal copy operations it will always be _cheap_. 
+Thus, copying `data::ValueArrayReference` will also be a cheap operation (unlike for `util::ValueReference`). 
 All copies share the same memory, so changing the elements of one will affect all.
 
