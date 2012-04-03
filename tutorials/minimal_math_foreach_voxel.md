@@ -23,7 +23,7 @@ functors with the base `data::VoxelOp`. So lets create one.
 class Threshold:public data::VoxelOp<unsigned short>{
 	unsigned short thres;
 public:
-	bool operator()(unsigned short &vox, const util::FixedVector<size_t, 4> &/*pos*/){
+	bool operator()(unsigned short &vox, const util::vector4<size_t> &/*pos*/){
 		if(vox>thres)
 			vox=thres;
 	}
@@ -34,7 +34,7 @@ public:
 - defines a functor class `Threshold` derived from data::VoxelOp<unsigned short> with our threshold as payload
 - again here we **have** to specify the datatype to be able to do the math
   - for that reason `data::VoxelOp` is a template class 
-- `bool operator()(unsigned short &vox, const util::FixedVector<size_t, 4> &/*pos*/)` overrides the corresponding pure virtual operator-function in the base class
+- `bool operator()(unsigned short &vox, const util::vector4<size_t> &/*pos*/)` overrides the corresponding pure virtual operator-function in the base class
   - you can not instantiate any functor based on `data::VoxelOp` without doing so (and it would be useless, then)
 - this function will then be called for each voxel in the image - thats where we do our math
   - we get parameters `vox` and `pos` which represent the value and the coordinates of the current voxel
@@ -58,7 +58,7 @@ img.foreachVoxel<unsigned short>(doThres);
 
 - creates a functor object from the class we defined and initilaises its `thres` payload directly from the `-thres` parameter
 - calls `foreachVoxel` on the image using this functor object
-  - so our `operator()(unsigned short &vox, const util::FixedVector<size_t, 4> &/*pos*/)` above is called for each voxel of the image
+  - so our `operator()(unsigned short &vox, const util::vector4<size_t> &/*pos*/)` above is called for each voxel of the image
 
 Thats it. Just don't forget to save the changed image...
 
@@ -78,7 +78,7 @@ using namespace isis;
 class Threshold:public data::VoxelOp<unsigned short>{
 	unsigned short thres;
 public:
-	bool operator()(unsigned short &vox, const util::FixedVector<size_t, 4> &/*pos*/){
+	bool operator()(unsigned short &vox, const util::vector4<size_t> &/*pos*/){
 		if(vox>thres)
 			vox=thres;
 	}

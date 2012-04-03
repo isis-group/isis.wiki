@@ -67,7 +67,7 @@ data::TypedImage<unsigned short> img=app.fetchImage();
 Now. To iterate through the image, we need to know its size:
 
 ```c++
-util::FixedVector<size_t,4> size=img.getSizeAsVector();
+util::vector4<size_t> size=img.getSizeAsVector();
 ```
 
 * will get a four-dimensional vector describing the size of the image
@@ -142,7 +142,7 @@ int main(int argc, char **argv) {
 	const unsigned short thres=app.parameters["thres"]->as<unsigned short>();
 
 	data::TypedImage<unsigned short> img=app.fetchImage();
-	util::FixedVector<size_t,4> size=img.getSizeAsVector();
+	util::vector4<size_t> size=img.getSizeAsVector();
 
 	for(size_t t=0;t<size[3];t++){
 		for(size_t z=0;z<size[2];z++){

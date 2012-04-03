@@ -14,7 +14,7 @@ class VoxelOp : public data::VoxelOp<double>
 {
 	mu::Parser parser;
 	double voxBuff;
-	util::FixedVector<double, 4> posBuff;
+	util::vector4<double> posBuff;
 public:
 	VoxelOp( std::string expr ) {
 		parser.SetExpr( expr );
@@ -24,7 +24,7 @@ public:
 		parser.DefineVar( std::string( "pos_z" ), &posBuff[data::sliceDim] );
 		parser.DefineVar( std::string( "pos_t" ), &posBuff[data::timeDim] );
 	}
-	bool operator()( double &vox, const isis::util::FixedVector< size_t, 4 >& pos ) {
+	bool operator()( double &vox, const isis::util::vector4< size_t >& pos ) {
 		voxBuff = vox; //using parser.DefineVar every time would slow down the evaluation
 		posBuff = pos;
 		vox = parser.Eval();

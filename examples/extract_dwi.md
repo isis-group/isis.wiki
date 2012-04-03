@@ -19,7 +19,7 @@ int main(int argc, char **argv) {
 
 	assert(app.images.size()==1);
 	data::Image img=app.fetchImage();
-	util::FixedVector<size_t,4> size=img.getSizeAsVector();
+	util::vector4<size_t> size=img.getSizeAsVector();
 	std::string outname=app.parameters["dirs"];
 	std::ofstream out(outname.c_str());
 	out.exceptions( std::ios::failbit | std::ios::badbit );
