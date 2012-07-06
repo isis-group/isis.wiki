@@ -1,13 +1,13 @@
- - download [[boost 1.35|http://sourceforge.net/project/showfiles.php?group_id=7586&package_id=8041]] or newer
- - untar that and run `./configure --with-libraries=filesystem,regex,system,date_time,iostreams --without-icu` there  (boost 1.47.0: `./bootstrap.sh --with-libraries=filesystem,regex,system,date_time,iostreams --without-icu` and then `./b2 link=static`)
+ - download [[boost 1.50|http://sourceforge.net/projects/boost/files/boost/1.50.0/boost_1_50_0.tar.bz2/download]] or newer
+ - untar that and run `./bootstrap.sh --with-libraries=filesystem,regex,system,date_time,iostreams --without-icu`
  - add "python" there if you want to use the python interface
  - add "test" there if you want to build the tests
- - edit the Makefile and add `link=static` to `BJAM_CONFIG`
- - on a 64bit machine edit the Makefile and add `cxxflags=-fPIC` to `BJAM_CONFIG` if you intend to use the static BOOST libraries.
- - run `make install`
+ - on a 64bit machine edit project-config.jam and replace `using gcc ;` by  `using gcc : : : <cxxflags>-fPIC ;` if you intend to use the static BOOST libraries.
+ - run `./b2 link=static variant=release install` to install it
  - get [[cmake|http://cmake.org/cmake/resources/software.html]]
  - untar that and run `./configure` there
  - run `make install`
  - run `svn co https://svnserv.cbs.mpg.de/svn/gr_isis/trunk isis`
  - run `mkdir isis/build && cd isis/build`
- - run `/usr/local/bin/cmake .. -DBoost_INCLUDE_DIR=/usr/local/include/boost-1_35/ -DISIS_BUILD_TESTS=off -DCMAKE_BUILD_TYPE=release -DISIS_DEBUG_LOG=off`
+ - run `/usr/local/bin/cmake .. -DBoost_INCLUDE_DIR=/usr/local/include -DISIS_BUILD_TESTS=off -DCMAKE_BUILD_TYPE=release -DISIS_DEBUG_LOG=off`
+ - and then run `make install`
