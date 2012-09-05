@@ -3,4 +3,6 @@
  - use Boost.PropertyTree as backend for PropertyMap
  - add a flag to ValueArray storing endianess
  - remove getDimSize
+ - add a parameter to the constructors of MemChunk and MemImage to give the metadata
+ - add constructor to create MemImage from c-pointer
  
