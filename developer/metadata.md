@@ -33,7 +33,7 @@ name         | type     |notes
 **indexOrigin**  |fvector4	|center of the first voxel in the scanner coordinate system
 acquisitionTime|float	|the exact time the data represented by this chunk was taken - in milliseconds relative to sequenceStart. This might be negative if the clocks of the performing computers are not in sync
 **acquisitionNumber**|u32bit|the ordering Number of the acquisition in the sequence
-diffusionGradient|fvector4|Diffusion gradient vector used to in this chunk. The length is the B-Value (so <0;0;0;0> means B0)
+diffusionGradient|fvector4|Diffusion gradient vector used to in this chunk. The length is the B-Value (so `<0;0;0;0>` means B0)
 
 * length values are in mm
 * time duration values are in milliseconds
