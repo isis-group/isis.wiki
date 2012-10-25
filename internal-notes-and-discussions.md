@@ -5,4 +5,5 @@
  - remove getDimSize
  - add a parameter to the constructors of MemChunk and MemImage to give the metadata
  - add constructor to create MemImage from c-pointer
+ - get the primary and the secondary sorting properties from the io-plugin
  
