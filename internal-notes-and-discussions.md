@@ -7,3 +7,6 @@
  - add constructor to create MemImage from c-pointer
  - get the primary and the secondary sorting properties from the io-plugin
  
+### other todo
+  - get hands on non siemens dicom data
+  - get hands on data with data with "DICOM/InPlanePhaseEncodingDirection:COL"
