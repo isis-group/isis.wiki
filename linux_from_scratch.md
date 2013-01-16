@@ -4,7 +4,7 @@
  - untar that and run `./bootstrap.sh --without-icu --with-libraries=filesystem,regex,system,date_time,iostreams`
  - add "python" there if you want to use the python interface
  - for a static build (recomended)
-   - on a 64bit machine edit project-config.jam and replace `using gcc ;` by  `using gcc : : : <cxxflags>-fPIC ;` if you intend to use the static BOOST libraries.
+   - on a 64bit machine edit project-config.jam and replace `using gcc ;` by  `using gcc : : : <cxxflags>-fPIC ;`
    - run `./b2 link=static variant=release install` to install it
  - for a shared build
    - add "test" above if you want to build the tests (testing is only supportet on shared builds)
@@ -18,5 +18,5 @@
 ### compile isis
  - download isis [[head|https://github.com/isis-group/isis/tarball/master]] or a recent [[tagged release|https://github.com/isis-group/isis/tags]]
  - run `mkdir isis/build && cd isis/build`
- - run `/usr/local/bin/cmake .. -DBoost_INCLUDE_DIR=/usr/local/include -DCMAKE_BUILD_TYPE=release -DISIS_DEBUG_LOG=off`
+ - run `/usr/local/bin/cmake .. -DBOOST_ROOT=/usr/local -DCMAKE_BUILD_TYPE=release -DISIS_DEBUG_LOG=off`
  - and then run `make install`
