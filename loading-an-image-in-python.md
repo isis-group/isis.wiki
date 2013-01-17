@@ -4,8 +4,9 @@ loading an image in python
 from isis import data
 from isis import core
 
-image = data.IOFactory.load("/scr/mrincoming7t/2011/PF5T110110.SEPT/nifti/S6_ep2d_isss.nii")
+nifti = data.IOFactory.load("S6_ep2d_isss.nii")[0] #load always returns a list
+dcm_dataset = data.IOFactory.load("dir_with_dicoms")
 
-print image[0].getProperty("indexOrigin")[0]
-print image[0].getVoxel(30,0,20,0)
+print dcm_dataset[0].getProperty("indexOrigin") #indexOrigin of first image
+print nifti.getVoxel(30,0,20,0)
 ```
