@@ -7,7 +7,8 @@
  - add constructor to create MemImage from c-pointer
  - get the primary and the secondary sorting properties from the io-plugin
  - Image::mapScannerAxisToImageDimension( scannerAxis scannerAxes ) should be const
+ - return value of FileFormat::load should be size_t
  
 ### other todo
   - get hands on non siemens dicom data
-  - get hands on data with data with "DICOM/InPlanePhaseEncodingDirection:COL"
+  - get hands on data with "DICOM/InPlanePhaseEncodingDirection:COL"
