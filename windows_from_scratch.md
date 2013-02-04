@@ -5,7 +5,7 @@
 
 Although isis should compile with other compilers as well, wie recommend  gcc 4.2 or newer.
 You can get mingw at http://sourceforge.net/projects/mingw/files/MinGW/Base/gcc/Version4/.
-Or you just get the QT SDK from http://qt.nokia.com/downloads, this might get handy later anyway, 
+Or you just get the QT SDK from http://qt-project.org/downloads, this might get handy later anyway, 
 and you get an IDE for free.
 
 ### create a building dir
@@ -24,22 +24,23 @@ You should now have three the directories ``include``, ``lib`` and ``manifest`` 
 
 ### building and installing boost
 
-1. dowload [boost](http://sourceforge.net/projects/boost/files/boost/1.48.0/boost_1_48_0.zip/download) and unpack it into ``%HOMEPATH%\Documents\Prog`` as well. This creates a directory ``boost_1_48_0`` there.
+1. dowload [boost](http://sourceforge.net/projects/boost/files/boost/1.49.0/boost_1_49_0.zip/download) and unpack it into ``%HOMEPATH%\Documents\Prog`` as well. This creates a directory ``boost_1_49_0`` there.
 
 2. You'll need the mingw environment varibles to be set for the next steps. If you installed the QT SDK, it did set up a `special` terminal with those variables already set. Use it!
 
-3. inside ``%HOMEPATH%\Documents\Prog\boost_1_48_0`` run
+3. inside ``%HOMEPATH%\Documents\Prog\boost_1_49_0`` run
 
 ```console
 bootstrap mingw
-tools\build\v2\b2.exe --prefix=%HOMEPATH%\Documents\Prog\ --with-filesystem --with-regex --with-date_time --with-iostreams --with-test -sZLIB_INCLUDE="%HOMEPATH%\Documents\Prog\include" -sZLIB_LIBPATH="%HOMEPATH%\Documents\Prog\lib" -sZLIB_BINARY=libz -sBZIP2_INCLUDE="%HOMEPATH%\Documents\Prog\include" -sBZIP2_LIBPATH="%HOMEPATH%\Documents\Prog\lib" -sBZIP2_BINARY=libbz2 variant=release link=static toolset=gcc install
+b2.exe --prefix=%HOMEPATH%\Documents\Prog\ --with-filesystem --with-regex --with-date_time --with-iostreams --with-test -sZLIB_INCLUDE="%HOMEPATH%\Documents\Prog\include" -sZLIB_LIBPATH="%HOMEPATH%\Documents\Prog\lib" -sZLIB_BINARY=libz -sBZIP2_INCLUDE="%HOMEPATH%\Documents\Prog\include" -sBZIP2_LIBPATH="%HOMEPATH%\Documents\Prog\lib" -sBZIP2_BINARY=libbz2 variant=release link=static toolset=gcc install
 ```
 
 This will install the boost libraries filesystem, iostreams, test, regex, system and date_time into ``%HOMEPATH%\Documents\Prog\``
 
 ### get cmake
 
-Download and install [cmake](http://www.cmake.org/files/v2.8/cmake-2.8.7-win32-x86.exe) 
+Download and install [cmake](http://www.cmake.org/files/v2.8/cmake-2.8.7-win32-x86.exe).
+Also add it to the PATH when asked for and create the desktop icon. This will come handy.
 
 ### get isis
 
