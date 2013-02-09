@@ -8,6 +8,7 @@
  - get the primary and the secondary sorting properties from the io-plugin
  - Image::mapScannerAxisToImageDimension( scannerAxis scannerAxes ) should be const
  - return value of FileFormat::load should be size_t
+ - return value of FilePtr::checkSize should be boost::uintmax_t
  
 ### other todo
   - get hands on non siemens dicom data
