@@ -43,6 +43,8 @@ To get you started, there are a number of documents:
   - [[extract diffusion directions and write the corresponding 4D data|extract_dwi]]
   - [[doing per voxel math|math_app]]
   - [[averaging voxels based on a mask and a threshold|masked_av]]
+  - [[removing volumes from timeseries|isisdemux]]
+  - [[find sagittal images with python|find-sagittal-images-with-python]]
 
 ### Developers
 - The doxygen generated API documentation can be found at [[http://isis-group.github.com/isis/doxygen/index.html]]
