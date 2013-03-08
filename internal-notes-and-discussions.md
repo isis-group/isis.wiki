@@ -11,6 +11,7 @@
  - return value of FilePtr::checkSize should be boost::uintmax_t
  - we should be able to **not** forward the progress pointer to loadFile to avoid within-file increment when loading directories => add progress parameter to loadFile
  - add computation function the derterminant to matrix
+ - have fakeValid for every Chunk/Image constructor
  
 ### other todo
   - get hands on non siemens dicom data
