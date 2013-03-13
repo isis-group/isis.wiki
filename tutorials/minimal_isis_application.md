@@ -93,7 +93,7 @@ The parameters are:
 
 * `..` 
     - tells cmake that the sources for this compile are in the directory above
-    - we recommend to do the build in another path than the source path (it makes it easier to completely reset the build) and a subdirectory `build` is the common way to do so.
+    - we recommend to do the build in another path then the source path (makes it easier to completely reset the build) and a subdirectory `build` is the common way to do so.
     - this parameter is mandatory for the first run of cmake in an empty directory
 * `-DISIS_DIR=/usr/local/share/isis/cmake`
     - tells cmake to search for the isis-configuration in the given directory
@@ -102,7 +102,7 @@ The parameters are:
     - tells cmake to do a debug-build (which should be good for now)
     - if you skip that the build-type it will not be set (the build will neither have debug information nor any optimisations)
 
-You can change that and many more using `ccmake .` in your build directory. That should start (if its installed) a ncurses based GUI where all parameters for this build can be set interactively.
+You can change that and many more using `ccmake .` in your build directory. That should start (if its installed) an ncurses based GUI where all parameters for this build can be set interactively.
 
 After that you can run a normal `make` to do the actual compiling.
 
