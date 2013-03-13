@@ -64,7 +64,7 @@ int main(int argc, char **argv) {
   - the first `true` means the program should expect input data (and therefore have the parameter `-in`)
   - the second `true` means the program should expect to write data (and therefore have the parameter `-out`)
 - `app.init( argc, argv, true);`
-  - initialises the application ans parses the parameters within the given `argc`/`argv`
+  - initializes the application and parses the parameters within the given `argc`/`argv`
   - because we said that the application should read image data, it will try to do that using the path hopefully given with the `-in` parameter
   - if that fails the application will terminate gracefully because we said so with the `true` in this command
   - if will also terminate with a short "help"-text if any needed parameter was found missing (`-in` and `-out` in our case)
