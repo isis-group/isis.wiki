@@ -13,6 +13,7 @@
  - add computation function the derterminant to matrix
  - have fakeValid for every Chunk/Image constructor
  - add optional parameters for prefix/suffix to the MSubject-constructor
+ - add "/" operator to PropPath
  
 ### other todo
   - get hands on non siemens dicom data
