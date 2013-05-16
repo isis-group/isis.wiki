@@ -14,6 +14,7 @@
  - have fakeValid for every Chunk/Image constructor
  - add optional parameters for prefix/suffix to the MSubject-constructor
  - add "/" operator to PropPath
+ - rename swapAlong to flipDim (its clearer)
  
 ### other todo
   - get hands on non siemens dicom data
