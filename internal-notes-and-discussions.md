@@ -15,7 +15,7 @@
  - add optional parameters for prefix/suffix to the MSubject-constructor
  - add "/" operator to PropPath
  - rename swapAlong to flipDim (its clearer)
- - implement a specialized swap for GenericValueIterator (no type resloving needed for swapping)
+ - add optional parameter to set minIndexingDim when creating images
  
 ### other todo
   - get hands on non siemens dicom data
