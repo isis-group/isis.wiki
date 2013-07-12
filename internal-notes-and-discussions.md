@@ -1,5 +1,5 @@
 ### Proposed API changes
- - use a fully grown timestamp for acquisitionTime
+ - add a parameter "move" to PropertyMap::join to make it remove "joined" attributes from the source
  - use Boost.PropertyTree as backend for PropertyMap
  - add a flag to ValueArray storing endianess
  - remove getDimSize
@@ -10,7 +10,7 @@
  - return value of FileFormat::load should be size_t
  - return value of FilePtr::checkSize should be boost::uintmax_t
  - we should be able to **not** forward the progress pointer to loadFile to avoid within-file increment when loading directories => add progress parameter to loadFile
- - add computation function the derterminant to matrix
+ - add function to compute the derterminant of a Matrix
  - have fakeValid for every Chunk/Image constructor
  - add optional parameters for prefix/suffix to the MSubject-constructor
  - add "/" operator to PropPath
