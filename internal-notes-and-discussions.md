@@ -11,6 +11,7 @@
  - return value of FilePtr::checkSize should be boost::uintmax_t
  - we should be able to **not** forward the progress pointer to loadFile to avoid within-file increment when loading directories => add progress parameter to loadFile
  - add function to compute the derterminant of a Matrix
+ - add FixedMatrix::copyFrom for element iterators
  - have fakeValid for every Chunk/Image constructor
  - add optional parameters for prefix/suffix to the MSubject-constructor
  - add "/" operator to PropPath
