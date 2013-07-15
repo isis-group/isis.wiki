@@ -2,7 +2,6 @@
  - add a parameter "move" to PropertyMap::join to make it remove "joined" attributes from the source
  - use Boost.PropertyTree as backend for PropertyMap
  - add a flag to ValueArray storing endianess
- - remove getDimSize
  - add a parameter to the constructors of MemChunk and MemImage to give the metadata
  - add constructor to create MemImage from c-pointer
  - get the primary and the secondary sorting properties from the io-plugin
@@ -12,12 +11,13 @@
  - we should be able to **not** forward the progress pointer to loadFile to avoid within-file increment when loading directories => add progress parameter to loadFile
  - add function to compute the derterminant of a Matrix
  - add FixedMatrix::copyFrom for element iterators
- - add begin()/end() to FixedMatrix
  - have fakeValid for every Chunk/Image constructor
  - add optional parameters for prefix/suffix to the MSubject-constructor
  - add "/" operator to PropPath
  - rename swapAlong to flipDim (its clearer)
  - add optional parameter to set minIndexingDim when creating images
+ - have TypedChunk line TypedImage
+ - have a typed begin()/end() in TypedChunk similar to ValueArray::begin()/end()
  
 ### other todo
   - get hands on non siemens dicom data
