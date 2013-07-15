@@ -18,6 +18,7 @@
  - add optional parameter to set minIndexingDim when creating images
  - have TypedChunk line TypedImage
  - have a typed begin()/end() in TypedChunk similar to ValueArray::begin()/end()
+ - add reverse operation to spliceDownTo (with dropping of Properties if needed)
  
 ### other todo
   - get hands on non siemens dicom data
