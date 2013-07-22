@@ -1,5 +1,6 @@
 ### Proposed API changes
  - add a parameter "move" to PropertyMap::join to make it remove "joined" attributes from the source
+ - use ValueArray instead of std::vector<util::PropertyValue> for 2D PropertyMaps
  - use Boost.PropertyTree as backend for PropertyMap
  - add a flag to ValueArray storing endianess
  - add a parameter to the constructors of MemChunk and MemImage to give the metadata
