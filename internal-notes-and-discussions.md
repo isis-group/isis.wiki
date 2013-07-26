@@ -21,6 +21,7 @@
  - have a typed begin()/end() in TypedChunk similar to ValueArray::begin()/end()
  - add reverse operation to spliceDownTo (with dropping of Properties if needed)
  - move transformOrTell/hasOrTell to PropertyMap (make the log-module a template parameter)
+ - add basic operations (+,-,*,/) to util::Value
  
 ### other todo
   - get hands on non siemens dicom data
