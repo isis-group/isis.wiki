@@ -26,3 +26,7 @@
 ### other todo
   - get hands on non siemens dicom data
   - get hands on data with "DICOM/InPlanePhaseEncodingDirection:COL"
+
+### formats to add
+  - analyze
+  - mha (https://www.assembla.com/spaces/plus/wiki/Sequence_metafile_format)
