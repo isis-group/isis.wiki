@@ -22,6 +22,7 @@
  - add reverse operation to spliceDownTo (with dropping of Properties if needed)
  - move transformOrTell/hasOrTell to PropertyMap (make the log-module a template parameter)
  - add basic operations (+,-,*,/) to util::Value
+ - export whole interface of Value in PropertyValue
  
 ### other todo
   - get hands on non siemens dicom data
