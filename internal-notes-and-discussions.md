@@ -22,6 +22,7 @@
  - move transformOrTell/hasOrTell to PropertyMap (make the log-module a template parameter)
  - add basic operations (+,-,*,/) to util::Value
  - export whole interface of Value in PropertyValue
+ - add constructor PropertyValue( const ValueReference& ref, bool _needed = false )
  
 ### other todo
   - get hands on non siemens dicom data
