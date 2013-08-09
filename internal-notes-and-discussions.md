@@ -31,3 +31,4 @@
 ### formats to add
   - analyze
   - mha (https://www.assembla.com/spaces/plus/wiki/Sequence_metafile_format)
+  - vtk "STRUCTURED_POINTS" (http://www.vtk.org/VTK/img/file-formats.pdf)
