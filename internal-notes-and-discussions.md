@@ -23,6 +23,7 @@
  - add basic operations (+,-,*,/) to util::Value
  - export whole interface of Value in PropertyValue
  - add constructor PropertyValue( const ValueReference& ref, bool _needed = false )
+ - use a chunk-reference in foreachChunk
  
 ### other todo
   - get hands on non siemens dicom data
