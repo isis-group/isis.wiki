@@ -25,6 +25,7 @@
  - add constructor PropertyValue( const ValueReference& ref, bool _needed = false )
  - use a chunk-reference in foreachChunk
  - have an Image-Constructor that accepts const lists (send error if not all chunks are used)
+ - set SortedChunkList::equalProps at the first insert (get it from the IO-Plugin)
  
 ### other todo
   - get hands on non siemens dicom data
