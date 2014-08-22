@@ -35,6 +35,7 @@ To get you started, there are a number of documents:
         * [[a minimal isis application|minimal_isis_application]]
         * [[basic math on voxel data (naive version)|minimal_math]]
         * [[basic math on voxel data (functor version)|minimal_math_foreach_voxel]]
+        * [[logging to a file|filelogger]]
 - Tutorials Python
     - the basics
         * [[loading an image in python|loading-an-image-in-python]]
