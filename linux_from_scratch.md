@@ -1,8 +1,6 @@
 ### set up boost
- - download [[boost 1.49|http://sourceforge.net/projects/boost/files/boost/1.49.0/]]
-   - newer versions are currently not supportet because that would break compatibility with debian stable
- - untar that and run `./bootstrap.sh --without-icu --with-libraries=filesystem,regex,system,date_time,iostreams`
- - add "python" there if you want to use the python interface
+ - download [[boost|http://sourceforge.net/projects/boost/files/boost/1.57.0/boost_1_57_0.tar.bz2/download]]
+ - untar that and run `./bootstrap.sh --without-icu --with-libraries=filesystem,regex,date_time,iostreams`
  - for a static build (recomended)
    - on a 64bit machine edit project-config.jam and replace `using gcc ;` by  `using gcc : : : <cxxflags>-fPIC ;`
    - run `./b2 link=static variant=release install` to install it
