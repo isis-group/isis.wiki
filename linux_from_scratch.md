@@ -1,12 +1,11 @@
 ### set up boost
- - download [[boost|http://sourceforge.net/projects/boost/files/boost/1.57.0/boost_1_57_0.tar.bz2/download]]
- - untar that and run `./bootstrap.sh --without-icu --with-libraries=filesystem,regex,date_time,iostreams`
+ - download [[boost|http://sourceforge.net/projects/boost/files/boost/1.60.0/boost_1_60_0.tar.bz2/download]]
+ - untar that and run `./bootstrap.sh --without-icu --with-libraries=filesystem,date_time,iostreams`
  - for a static build (recomended)
-   - on a 64bit machine edit project-config.jam and replace `using gcc ;` by  `using gcc : : : <cxxflags>-fPIC ;`
-   - run `./b2 link=static variant=release install` to install it
+   - run `./b2 link=static variant=release cxxflags="-fPIC -std=c++11" install` to install it
  - for a shared build
-   - add "test" above if you want to build the tests (testing is only supportet on shared builds)
-   - run `./b2 link=shared variant=release install` to install it
+   - run `./b2 link=shared variant=release cxxflags=-std=c++11 install` to install it
+ - add "test" above if you want to build the tests 
 
 ### set up cmake
  - get [[cmake|http://cmake.org/cmake/resources/software.html]]
