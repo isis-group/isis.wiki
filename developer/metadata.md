@@ -5,7 +5,7 @@ Needed properties are **bold**.
 ## for images
 name         | type     |notes
 -------------|----------|---------
-sequenceStart|timestamp|see [ptime in boost](http://www.boost.org/doc/libs/1_35_0/doc/html/date_time/posix_time.html#date_time.posix_time.ptime_class)
+sequenceStart|util::timestamp|`std::chrono::time_point<std::chrono::system_clock,std::chrono::milliseconds>`
 **sequenceNumber**|u16bit|just use incrementing numbers if you dont have this
 sequenceDescription|string|
 subjectName|string|we use the voluntiers/patients four-letter ID (uppercase)
@@ -31,7 +31,7 @@ echoTime|float|A float value which represents the echo time
 name         | type     |notes
 -------------|----------|---------
 **indexOrigin**  |fvector3	|center of the first voxel in the scanner coordinate system
-acquisitionTime|float	|the exact time the data represented by this chunk was taken - in milliseconds relative to sequenceStart. This might be negative if the clocks of the performing computers are not in sync
+acquisitionTime|util::timestamp|the exact point in time when the data represented by this chunk was taken
 **acquisitionNumber**|u32bit|the ordering Number of the acquisition in the sequence
 diffusionGradient|fvector3|Diffusion gradient vector used to in this chunk. The length is the B-Value (so `<0;0;0>` means B0)
 
