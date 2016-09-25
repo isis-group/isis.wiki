@@ -33,10 +33,10 @@ uint8_t  z = x.as<uint8_t>();  // conversion not allowed, the rounded 501 won't 
 ```
 
 Again,  as `as`  is  actually implemented  in  the type  free base  of
-`util::Value` (`util::_internal::ValueBase`) you can use it without even knowing the type.
+`util::Value` (`util::ValueBase`) you can use it without even knowing the type.
 
 ```c++
-int int_foo(const util::_internal::ValueBase &ref){
+int int_foo(const util::ValueBase &ref){
 	return ref.as<int>(); // return as int - regardless of what it was
 }
 
@@ -53,7 +53,7 @@ Maybe right now you thought: "If that works for ``as<std::string>``, I
 could ...". Sure, you can:
 
 ```
-void print(const util::_internal::ValueBase &ref){
+void print(const util::ValueBase &ref){
 	std::cout <<  ref.as<std::string>() << std::endl; 
 }
 
@@ -83,7 +83,7 @@ But that would've been to easy ...
 If you as well do not know the target type, but can determine its typeid at runtime you can use `copyByID`.
 
 ```c++
-util::ValueReference id_foo(const util::_internal::ValueBase &ref,unsigned short ID){
+util::ValueReference id_foo(const util::ValueBase &ref,unsigned short ID){
 	return ref.copyByID(ID); // return as whatever is requested
 }
 
@@ -96,6 +96,10 @@ std::cout << id_foo(y,util::Value<uint8_t>::staticID) << std::endl; // will be o
 std::cout << id_foo(z,util::Value<uint8_t>::staticID) << std::endl; // will be ok, rounded 255 fits into 8bit
 ```
 
+Notice that, as we don't know the return value at compile time, we have to use `util::ValueReference` instead of a "proper" `util::Value`.
+
+Also notice that you can directly send `util::ValueReference` to an std::ostream.
+
 ### copy/convert the value from one `Value`-object to another without knowing anything about them
 
 Using the static function `ValueBase::convert`, you can also copy the value of any existing `Value`-object to another existing `Value`-object independent of their type. 
@@ -104,8 +108,8 @@ The function will return false, if the conversion failed.
 
 ```c++
 
-void from_to(const util::_internal::ValueBase &from,util::_internal::ValueBase &to){
-	if(util::_internal::ValueBase::convert(from,to)){
+void from_to(const util::ValueBase &from,util::ValueBase &to){
+	if(util::ValueBase::convert(from,to)){
 		std::cout 
 			<< "All is good, converted " << from.toString(true) 
 			<< " to " << to.toString(true) << std::endl;

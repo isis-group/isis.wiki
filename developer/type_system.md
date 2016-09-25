@@ -22,8 +22,8 @@ std::string             |string
 util::ivector4          |ivector4 |typedef of vector4\<int32_t\>
 util::fvector4          |fvector4 |typedef of vector4\<float\>
 util::dvector4          |dvector4 |typedef of vector4\<double\>
-boost::posix_time::ptime|timestamp|see [[ptime in boost|http://www.boost.org/doc/libs/1_35_0/doc/html/date_time/posix_time.html#date_time.posix_time.ptime_class]]
-boost::gregorian::date  |date     |see [[date in boost|http://www.boost.org/doc/libs/1_35_0/doc/html/date_time/gregorian.html#date_time.gregorian.date_class]]
+util::timestamp         |timestamp|typedef of std::chrono::time_point\<std::chrono::system_clock,std::chrono::milliseconds\>
+util::date              |date     |typedef of std::chrono::time_point\<std::chrono::system_clock,std::chrono::days\>
 
   * for the common integer types refer to [[int8_t(3)|http://linux.die.net/man/3/int8_t]]
     * you may also  have a look at chapter 3 of http://www.agner.org/optimize/calling_conventions.pdf
@@ -181,7 +181,7 @@ util::ValueReference ref=util::Value<int32_t>("5");
 assert(not ref.isEmpty()); // there is a referenced value
 assert(ref->is<int32_t>()); // its of the type int32_t
 ```
-If not created from a value, references are empty and any value can be assigned.
+If not created from a value, references are empty and any `util::Value` can be assigned.
 
 ```c++
 util::ValueReference ref;
@@ -211,7 +211,7 @@ data::ValueArrayReference ref=data::ValueArray<int32_t>(5);
 assert(not ref.isEmpty()); // there is a referenced array pointer
 assert(ref->is<int32_t>()); // its of the type int32_t
 ```
-If not created from a value, references are empty and any pointer can be assigned.
+If not created from a value, references are empty and any `data::ValueArray` can be assigned.
 
 ```c++
 data::ValueArrayReference ref;
@@ -228,5 +228,5 @@ assert(ref->is<int32_t>()); // its of the type int32_t
 
 Because `data::ValueArray` is a pointer, normal copy operations it will always be _cheap_. 
 Thus, copying `data::ValueArrayReference` will also be a cheap operation (unlike for `util::ValueReference`). 
-All copies share the same memory, so changing the elements of one will affect all.
+Also all copies share the same memory, so changing the elements of one will affect all.
 

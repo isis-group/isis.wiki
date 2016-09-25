@@ -25,7 +25,7 @@ without  knowing its  actual type.  This can  be useful  for function
 parameters.
 
 ```c++
-int int_foo(const util::_internal::ValueBase &ref){
+int int_foo(const util::ValueBase &ref){
 	util::Value<int> ret=ref; // convert-create from whatever it is
 	return ret; // return as int
 }
