@@ -165,3 +165,6 @@ So lets start at the beginning. Searching for the first big memory usage we find
 ```
 
 Seems like its an malloc caused by the libniftiio.so when reading the image into memory. Replacing that by an mmap would save 600MB ram here.....
+
+### abi compliance checker
+To check if you broke the ABI compliance use [[https://github.com/lvc/abi-compliance-checker]]
