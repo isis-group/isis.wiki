@@ -1,6 +1,17 @@
-# building on Windows
+# Building on Windows (VC14)
 
-## prepare building environment
+## prepare 
+
+### get NuGet
+
+- download nuget.exe from https://dist.nuget.org/index.html and put it in PATH
+- run ```nuget install zlib```
+- run ```nuget install bzip2```
+
+
+# building on Windows (gcc)
+
+## prepare building 
 ### get the gcc
 
 Although isis should compile with other compilers as well, wie recommend  gcc 4.2 or newer.
