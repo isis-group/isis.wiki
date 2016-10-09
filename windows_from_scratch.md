@@ -5,8 +5,14 @@
 ### get NuGet
 
 - download nuget.exe from https://dist.nuget.org/index.html and put it in PATH
-- run ```nuget install zlib```
-- run ```nuget install bzip2```
+- run 
+```
+nuget install zlib
+nuget install bzip2
+nuget install jsoncpp
+nuget install boost_filesystem-vc140
+nuget install boost_iostreams-vc140
+```
 
 
 # building on Windows (gcc)
