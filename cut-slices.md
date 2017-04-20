@@ -5,7 +5,7 @@
 using namespace isis;
 
 int main(int argc, char **argv) {
-	data::IOApplication app("kerrin_reslice");
+	data::IOApplication app("cut_slices");
 	
 	app.parameters["cutoff_start"]=0;
 	app.parameters["cutoff_end"]=0;
