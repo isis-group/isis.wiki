@@ -1,3 +1,8 @@
+## This will cut off slices from the beginning and the end of a volume 
+
+It does it by first splicing the image into slices (```img.spliceDownTo(data::sliceDim);```), getting the list of those slices (```auto chunks=img.copyChunksToVector();```) and deleting the given amount of slices from that list (```chunks.erase(chunks.begin(),chunks.begin()+offset);``` / ```chunks.erase(from,to);```).
+It then repacks the remaining slices as a new image an replaces the the original image (```img=data::Image(chunks);```).
+
 ```c++
 
 #include <isis/data/io_application.hpp>

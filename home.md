@@ -3,18 +3,6 @@ ISIS wiki
 
 Welcome to ISIS, the medical data integration toolkit. The ISIS project aims to provide a framework to access a large variety of image processing libraries written in different programming languages and environments. Its special purpose is to handle multidimensional image data from the field of neuroimaging or similar medical applications. This first implementation will provide an interface to the Insight Toolkit (ITK) and the Lipsia fMRI-Data Analysis Toolkit. 
 
-The features of ISIS includes:
-
-- Feature 1
-- Feature 2
-- Feature 3
-
-## Releases
-
-- Stable Release
-- Beta release
-- Alpha release
-
 ## Documentation
 
 To get you started, there are a number of documents: 
@@ -24,23 +12,23 @@ To get you started, there are a number of documents:
 ### Introduction
 
 - Installation on various platforms
+- basic tools usage
+    - [isisconv](basics/isisconv.md)
+    - [isisdump](basics/isisdump.md)
+    - [isiscalc](basics/isiscalc.md)
+    - [isistransform](basics/isistransform.md)
+    - [isisview](basics/isisview.md)
 - HowTo build the source code
     - [[Linux|linux_from_scratch]]
     - [[Windows|windows_from_scratch]]
     - Mac
-- HowTo build packages
-    - [[RPM|RPM]]
-- Tutorials C++
+- programming tutorials C++
     - the basics
         * [[a minimal isis application|minimal_isis_application]]
         * [[basic math on voxel data (naive version)|minimal_math]]
         * [[basic math on voxel data (functor version)|minimal_math_foreach_voxel]]
         * [[logging to a file|filelogger]]
-- Tutorials Python
-    - the basics
-        * [[loading an image in python|loading-an-image-in-python]]
-        * [[a minimal isis application|Minimal-isis-application-python]]
-- Application examples
+- real world application examples
   - [[extract diffusion directions and write the corresponding 4D data|extract_dwi]]
   - [[doing per voxel math|math_app]]
   - [[averaging voxels based on a mask and a threshold|masked_av]]
