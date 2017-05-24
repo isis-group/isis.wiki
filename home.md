@@ -26,7 +26,7 @@ To get you started, there are a number of documents:
     - the basics
         * [[a minimal isis application|minimal_isis_application]]
         * [[basic math on voxel data (naive version)|minimal_math]]
-        * [[basic math on voxel data (functor version)|minimal_math_foreach_voxel]]
+        * [[basic math on voxel data (iterator version)|minimal_math_foreach_voxel]]
         * [[logging to a file|filelogger]]
 - real world application examples
   - [[extract diffusion directions and write the corresponding 4D data|extract_dwi]]
