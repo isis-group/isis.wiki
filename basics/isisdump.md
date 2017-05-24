@@ -1,5 +1,3 @@
-## isisdump
-
 ```isisdump``` can be used to print out all available metadata in an image. 
 Like all isis tools it has all parameters ```isisconv``` has (only those relevant for input of course). It loads the data just as ```isisconv``` would but instead of writing them out (in another format) it simply prints out all attributes found in that data and exits.
 
