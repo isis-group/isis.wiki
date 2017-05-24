@@ -13,11 +13,11 @@ Ok, first lets get rid of the three inner loops from the naive math example. We 
 The only loop left should be the one going through the loaded images an pushing them into the results list:
 
 ```c++
-	while(!app.images.empty()){ // as long as there are images in the input pipe
-		data::TypedImage<unsigned short> img=app.fetchImage(); // fetch them as specific type
-		
-		result.push_back(img);
-	}
+while(!app.images.empty()){ // as long as there are images in the input pipe
+	data::TypedImage<unsigned short> img=app.fetchImage(); // fetch them as specific type
+	
+	result.push_back(img);
+}
 ```
 - notice that we still use ```data::TypedImage<unsigned short>``` as we still need the voxels to have a specific data type in order to do proper math with them
 
