@@ -13,11 +13,11 @@ To get you started, there are a number of documents:
 
 - Installation on various platforms
 - basic tools usage
-    - [isisconv](basics/isisconv.md)
-    - [isisdump](basics/isisdump.md)
-    - [isiscalc](basics/isiscalc.md)
-    - [isistransform](basics/isistransform.md)
-    - [isisview](basics/isisview.md)
+    - [[isisconv|isisconv]]
+    - [[isisdump|isisdump]]
+    - [[isiscalc|isiscalc]]
+    - [[isistransform|isistransform]]
+    - [[isisview|isisview]]
 - HowTo build the source code
     - [[Linux|linux_from_scratch]]
     - [[Windows|windows_from_scratch]]
