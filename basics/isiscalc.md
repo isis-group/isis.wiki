@@ -1,5 +1,3 @@
-## isiscalc
-
 ```isiscalc``` can be used to do basic calculations on the image data. For reading and writing the data it has the same functionality (and thus the same parameters) ```isisconv``` has. The only addtional parameter is ```-voxelop```. That is a string which is parsed as a mathematical expression. This expression is evaluated for each voxel and the result is stored in that voxel. 
 
 For example thresholding an image to 100 would look like that:
